@@ -1,0 +1,262 @@
+/* Home page: "Industries we serve" */
+.industries { position: relative; overflow: hidden; padding: 110px 0; background: #010101; color: var(--color-surface); }
+/* soft red light from the top corner */
+.industries::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 55% at 85% 0%, rgba(143, 29, 36, 0.35), transparent 70%);
+  pointer-events: none;
+}
+.ind-wrap { position: relative; width: min(1240px, 90%); margin: 0 auto; }
+
+.ind-head { display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 64px; align-items: end; margin-bottom: 48px; }
+.ind-eyebrow { grid-column: 1 / -1; margin: 0 0 16px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent); }
+.ind-head h2 { margin: 0; font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1.05; letter-spacing: -0.03em; }
+.ind-head h2 span { display: block; color: #e0464f; }
+.ind-head p:last-child { margin: 0; line-height: 1.8; opacity: 0.72; }
+
+.ind-row { display: flex; gap: 12px; height: 540px; }
+.ind {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 28px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: linear-gradient(165deg, #17181b, #08080a 70%);
+  cursor: pointer;
+  transition: flex-grow 0.7s cubic-bezier(0.7, 0, 0.2, 1), border-color 0.4s, background-color 0.4s;
+}
+.ind::after {  /* red wash that fades in on the open panel */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #9d2028, #4a0f13 55%, #14070a);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.ind.is-open { flex-grow: 3.6; border-color: rgba(255, 255, 255, 0.28); cursor: default; }
+.ind.is-open::after { opacity: 1; }
+.ind-num, .ind-icon, .ind-body { position: relative; z-index: 1; }
+.ind h3 button { z-index: 1; }
+
+.ind-num { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.14em; color: var(--color-accent); }
+
+.ind-icon {
+  display: block;
+  width: min(64px, 100%);
+  margin-top: 22px;
+  fill: none;
+  stroke: var(--color-surface);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+  transition: width 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.ind.is-open .ind-icon { width: min(300px, 100%); }
+.ind.is-open .ind-icon * { stroke-dasharray: 1; animation: ind-draw 1.4s ease both; }
+@keyframes ind-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.ind h3 { margin: 0; }
+/* closed panels show the name sideways */
+.ind h3 button {
+  position: absolute;
+  left: 20px;
+  bottom: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  cursor: inherit;
+}
+.ind.is-open h3 button { position: relative; left: 0; bottom: 0; text-align: left; display: block; margin-top: 34px; writing-mode: horizontal-tb; transform: none; white-space: normal; font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.2; animation: ind-in 0.6s 0.15s ease both; }
+
+.ind-body { width: min(400px, 100%); }
+.ind-body p { margin: 14px 0 18px; line-height: 1.7; color: rgba(255, 255, 255, 0.86); }
+.ind-body ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+.ind-body li { padding: 5px 12px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 99px; font-size: 0.78rem; }
+.ind-body a { color: var(--color-surface); font-weight: 700; text-decoration: none; }
+.ind-body a span { display: inline-block; transition: transform 0.3s; }
+.ind-body a:hover span { transform: translateX(6px); }
+html.js .ind:not(.is-open) .ind-body { display: none; }
+.ind.is-open .ind-body { animation: ind-in 0.6s 0.3s ease both; }
+@keyframes ind-in { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+.ind h3 button:focus-visible, .ind-body a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+
+/* large oil-seal rings turning behind the open panel */
+.ind::before {
+  content: "";
+  position: absolute;
+  right: -130px;
+  top: -130px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.05), inset 0 0 0 44px rgba(0, 0, 0, 0.18);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.6s;
+  animation: ind-spin 40s linear infinite;
+  pointer-events: none;
+}
+.ind.is-open::before { opacity: 1; }
+@keyframes ind-spin { to { rotate: 360deg; } }
+
+html.js .industries .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+html.js .industries .reveal.is-visible { opacity: 1; transform: none; }
+
+/* small laptops: seven panels leave less width, so give the open one more room */
+@media (min-width: 961px) and (max-width: 1200px) {
+  .ind-row { gap: 8px; height: 600px; }
+  .ind { padding: 24px 16px; }
+  .ind.is-open { flex-grow: 4.6; }
+  .ind h3 button { left: 16px; }
+  .ind.is-open h3 button { left: 0; }
+}
+
+/* tablet and phone: every card is shown in full, one under another */
+@media (max-width: 960px) {
+  .industries { padding: 72px 0; }
+  .ind-head { grid-template-columns: 1fr; row-gap: 20px; }
+  .ind-row { flex-direction: column; height: auto; }
+  .ind, .ind.is-open { flex: none; cursor: default; }
+  .ind::after { opacity: 0.55; }
+  .ind .ind-icon, .ind.is-open .ind-icon { width: 130px; }
+  .ind h3 button, .ind.is-open h3 button { position: relative; left: 0; bottom: 0; text-align: left; display: block; margin-top: 18px; writing-mode: horizontal-tb; transform: none; white-space: normal; font-size: 1.35rem; }
+  html.js .ind:not(.is-open) .ind-body { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ind, .ind::before, .ind-icon, .ind-icon *, .ind h3 button, .ind-body { animation: none !important; transition: none !important; }
+  html.js .industries .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---- "Every industry" orbit: the Silver Seals mark circles the logo ---- */
+.every {
+  --orbit: min(600px, 92vw);
+  --r: calc(var(--orbit) * 0.4);
+  --badge: calc(var(--orbit) * 0.135);
+  --step: calc(360deg / 7); /* one step per industry in the ring */
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem;
+  padding: 5rem max(1.5rem, 6vw); overflow: hidden;
+  background: radial-gradient(circle at 70% 50%, #343a41, var(--color-steel) 65%);
+  color: #fff;
+}
+.every h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: 1.15; margin: 0.4rem 0 1rem; color: #fff; }
+.every h2 span { color: var(--color-accent); }
+.every-copy p:last-child { color: #c9ccd0; max-width: 34rem; line-height: 1.7; }
+.every .ind-eyebrow { color: var(--color-accent); }
+
+.every-orbit { position: relative; width: var(--orbit); aspect-ratio: 1; margin: 0 auto; }
+.every-orbit::before { /* dashed track */
+  content: ""; position: absolute; inset: calc(50% - var(--r)); border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+}
+.every-core {
+  position: absolute; top: 50%; left: 50%; width: 36%; aspect-ratio: 1; translate: -50% -50%;
+  display: grid; place-items: center; background: #fff; border-radius: 50%;
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.08), 0 10px 40px rgba(0, 0, 0, 0.5);
+  animation: every-breathe 4s ease-in-out infinite;
+}
+.every-core img { width: 78%; height: auto; }
+.pulse {
+  position: absolute; inset: 32%; border-radius: 50%;
+  border: 2px solid var(--color-primary); opacity: 0;
+  animation: every-pulse 4.5s ease-out infinite;
+}
+.pulse.p2 { animation-delay: 1.5s; }
+.pulse.p3 { animation-delay: 3s; }
+
+.every-ring { position: absolute; inset: 0; animation: every-spin 48s linear infinite; }
+.every-node {
+  position: absolute; top: 50%; left: 50%; width: 0; height: 0;
+  transform: rotate(calc(var(--i) * var(--step))) translateX(var(--r));
+}
+.every-badge {
+  position: absolute; width: calc(var(--badge) * 1.9); left: calc(var(--badge) * -0.95); top: calc(var(--badge) * -0.62);
+  display: flex; flex-direction: column; align-items: center; gap: 0.35rem; text-align: center;
+}
+/* the badge counter-rotates about the node point so the mark and label stay upright */
+.every-badge {
+  transform-origin: calc(var(--badge) * 0.95) calc(var(--badge) * 0.6);
+  rotate: calc(var(--i) * var(--step) * -1);
+  animation: every-unspin 48s linear infinite;
+}
+.every-pic {
+  display: grid; place-items: center; width: calc(var(--badge) * 1.25); aspect-ratio: 1; border-radius: 50%;
+  background: #fff; border: 3px solid var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.12), 0 6px 18px rgba(0,0,0,0.45);
+  animation: every-bob 3s ease-in-out infinite;
+}
+.every-pic svg { width: 72%; fill: none; stroke: var(--color-steel); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.every-node:nth-child(even) .every-pic { animation-delay: -1.5s; }
+.every-badge b { font-size: clamp(0.62rem, 1.5vw, 0.8rem); font-weight: 600; letter-spacing: 0.04em; color: #e9eaec; line-height: 1.25; text-wrap: balance; }
+
+@keyframes every-spin { to { transform: rotate(360deg); } }
+@keyframes every-unspin { to { transform: rotate(-360deg); } }
+@keyframes every-breathe { 50% { scale: 1.05; } }
+@keyframes every-bob { 50% { transform: translateY(-5px); } }
+@keyframes every-pulse { 0% { transform: scale(0.8); opacity: 0.7; } 100% { transform: scale(3); opacity: 0; } }
+
+@media (max-width: 900px) {
+  .every { grid-template-columns: 1fr; padding: 3.5rem 1.25rem; text-align: center; }
+  .every-copy p:last-child { margin: 0 auto; }
+  .every-orbit { --orbit: min(420px, 92vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .every-ring, .every-core, .pulse, .every-badge, .every-pic { animation: none; }
+  .pulse { opacity: 0.25; }
+}
+
+/* ---- Brands we serve: logo lanes (cropped from the brand sheet) ---- */
+.brands { --k: 0.82px; background: #000; color: #fff; padding: 5rem 0 2.5rem; border-top: 1px solid #1c1c1c; overflow: hidden; }
+.brands-head { max-width: 46rem; margin: 0 auto 3rem; padding: 0 1.5rem; text-align: center; }
+.brands-head .ind-eyebrow { color: var(--color-accent); }
+.brands-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: 1.15; margin: 0.4rem 0 1rem; color: #fff; }
+.brands-head h2 span { color: var(--color-accent); }
+.brands-head p:last-child { color: #b9bcc0; line-height: 1.7; }
+.brand-lane { margin-top: 2.2rem; }
+.brand-lane-title {
+  display: flex; align-items: center; gap: 1rem; padding: 0 max(1.5rem, 6vw); margin: 0 0 0.6rem;
+  font: 500 0.8rem/1 var(--font-body, inherit); letter-spacing: 0.22em; text-transform: uppercase; color: #8d9096;
+}
+.brand-lane-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #33363a, transparent); }
+.brand-lane-title span { color: #fff; background: var(--color-primary); padding: 0.4rem 0.8rem; border-radius: 999px; letter-spacing: 0.14em; }
+.brand-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.brand-track { display: flex; width: max-content; animation: brand-scroll var(--dur, 40s) linear infinite; }
+.brand-marquee.reverse .brand-track { animation-direction: reverse; }
+.brand-marquee:hover .brand-track { animation-play-state: paused; }
+.brand-set { display: flex; align-items: center; gap: calc(60 * var(--k)); padding: 1.2rem calc(30 * var(--k)); }
+.brand-logo {
+  flex: none; display: block; width: calc(var(--w) * var(--k));
+  background-image: url("/assets/images/brands/brand-sheet.png"); background-repeat: no-repeat;
+  opacity: 0.72; filter: grayscale(0.2); transition: opacity 0.3s, transform 0.3s, filter 0.3s;
+}
+.brand-logo:hover { opacity: 1; filter: none; transform: scale(1.12); }
+.brands-note { max-width: 46rem; margin: 3rem auto 0; padding: 0 1.5rem; text-align: center; font-size: 0.78rem; color: #6f7378; }
+@keyframes brand-scroll { to { transform: translateX(-50%); } }
+@media (max-width: 700px) { .brands { --k: 0.55px; padding-top: 3.5rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .brand-track { animation: none; width: auto; flex-direction: column; }
+  .brand-set { flex-wrap: wrap; justify-content: center; }
+  .brand-set[aria-hidden="true"] { display: none; }
+  .brand-marquee { -webkit-mask-image: none; mask-image: none; }
+}
+
+/* headline name in the logo lettering; the picture is cropped before the last "s" to read "Silver Seal" */
+.every-name { display: inline-block; font-style: normal; white-space: nowrap; }
+html body img.wm.wm-one { width: calc(0.76em * 1121 / 169); object-fit: cover; object-position: left; }

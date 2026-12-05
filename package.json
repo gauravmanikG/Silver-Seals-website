@@ -1,0 +1,21 @@
+{
+  "name": "silver-muller-seals-website",
+  "version": "1.0.0",
+  "description": "Website for Silver Muller Seals LLP",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/supervisor.js",
+    "start:direct": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "db:init": "node server/migrate.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}

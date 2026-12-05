@@ -1,0 +1,26 @@
+[
+  {
+    "id": "exhibit-1",
+    "title": "Product Range",
+    "text": "TODO: describe this room. Example: our full range of oil seals with sizes and materials.",
+    "model": null
+  },
+  {
+    "id": "exhibit-2",
+    "title": "Manufacturing",
+    "text": "TODO: describe your manufacturing process and quality checks.",
+    "model": null
+  },
+  {
+    "id": "exhibit-3",
+    "title": "Certifications",
+    "text": "TODO: list your certificates and recognitions.",
+    "model": null
+  },
+  {
+    "id": "exhibit-4",
+    "title": "Clients & Applications",
+    "text": "TODO: show where your seals are used: automotive, industrial, and so on.",
+    "model": null
+  }
+]

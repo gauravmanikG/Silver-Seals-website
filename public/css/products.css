@@ -1,0 +1,163 @@
+/* Products page. Shares the look of the About page (about.css); only the product parts are here.
+   Industry photos: put a landscape .jpg in /assets/images/products/ with the file name used below. */
+.products-page main { overflow: clip; }
+
+/* hero: the exploded-seal still, with the text on the left */
+.products-page .p-hero { position: relative; display: flex; align-items: center; min-height: calc(100vh - var(--header-h)); padding: 80px 0; background: #010101; color: var(--color-surface); }
+.p-hero-img { position: absolute; top: 0; bottom: 0; right: 0; width: 64%; background: url(/assets/images/truck-xray.jpg) right center / contain no-repeat; animation: p-zoom 14s ease-out both; }
+.p-hero-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #010101 0%, transparent 10%, transparent 96%, #010101); }
+.p-hero-copy { z-index: 1; }
+.p-hero h1 { max-width: 11ch; margin: 0 0 28px; font-size: clamp(2.8rem, 6.4vw, 5.6rem); line-height: 1.02; letter-spacing: -0.035em; }
+.p-hero .a-lede { max-width: 42ch; }
+@keyframes p-zoom { from { transform: scale(1.12); } to { transform: none; } }
+
+/* sticky industry bar */
+.p-tabs { position: sticky; top: var(--header-h); z-index: 20; display: flex; justify-content: safe center; gap: 8px; overflow-x: auto; padding: 0 4%; background: #0c0c0d; border-block: 1px solid rgba(255,255,255,.1); }
+.p-tabs a { display: flex; gap: 10px; padding: 18px 18px 16px; white-space: nowrap; text-decoration: none; font-size: .86rem; font-weight: 600; color: rgba(255,255,255,.62); border-bottom: 3px solid transparent; transition: color .25s, border-color .25s; }
+.p-tabs b { color: var(--color-accent); letter-spacing: .1em; }
+.p-tabs a:hover, .p-tabs a.on { color: #fff; }
+.p-tabs a.on { border-bottom-color: var(--color-primary); }
+
+/* each industry */
+.products-page .p-ind { padding: 0 0 110px; scroll-margin-top: calc(var(--header-h) + 58px); }
+.p-photo { position: relative; display: flex; align-items: flex-end; min-height: 600px; overflow: hidden; background: #010101; color: #fff; }
+html.js .products-page .p-photo.reveal { opacity: 1; transform: none; }
+.p-photo-img { position: absolute; inset: 0; background-size: cover; background-position: center; transform: scale(1.14); transition: transform 3.5s cubic-bezier(.2,.6,.2,1); }
+.p-photo.is-visible .p-photo-img { transform: none; }
+.p-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.45) 55%, rgba(0,0,0,.15)), linear-gradient(0deg, rgba(0,0,0,.7), transparent 55%); }
+.p-photo-copy { z-index: 1; padding: 150px 0 64px; }
+.p-photo-copy > * { max-width: 560px; }
+.p-photo-copy > p:not(.eyebrow) { line-height: 1.8; opacity: .84; margin: 0 0 28px; }
+.p-fits { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.p-fits li { padding: 10px 18px; border: 1px solid rgba(255,255,255,.3); border-left: 3px solid var(--color-primary); font-size: .84rem; font-weight: 600; background: rgba(0,0,0,.35); }
+html.js .p-photo-copy > *, html.js .p-fits li { opacity: 0; translate: 0 26px; transition: opacity .8s ease, translate .8s ease; }
+html.js .is-visible .p-photo-copy > * { opacity: 1; translate: 0 0; }
+html.js .is-visible .p-photo-copy > p:not(.eyebrow) { opacity: .84; transition-delay: .25s; }
+html.js .is-visible h2 { transition-delay: .12s; }
+html.js .is-visible .p-fits { transition-delay: .35s; }
+html.js .is-visible .p-fits li { opacity: 1; translate: 0 0; transition-delay: calc(.55s + var(--i) * .18s); }
+
+/* background photo of each industry (sources in assets/images/products/CREDITS.md) */
+.p-photo-two-wheelers .p-photo-img { background-image: url(/assets/images/products/two-wheelers.jpg); background-position: center 35%; }
+.p-photo-automotive .p-photo-img { background-image: url(/assets/images/products/automotive.jpg); background-position: center 48%; }
+.p-photo-heavy-duty .p-photo-img { background-image: url(/assets/images/products/heavy-duty.jpg); background-position: center 60%; }
+.p-photo-agricultural .p-photo-img { background-image: url(/assets/images/products/agricultural.jpg); background-position: center; }
+.p-photo-construction .p-photo-img { background-image: url(/assets/images/products/construction.jpg); background-position: center 60%; }
+
+/* seal cards */
+.p-grid { display: grid; gap: 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 72px; }
+.p-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.p-grid-1 { grid-template-columns: 1fr; }
+.p-card { background: #010101; color: #fff; border: 1px solid rgba(255,255,255,.12); overflow: hidden; }
+.p-grid-1 .p-card { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+/* the 3D slot: swap the <img> for the model viewer; keep this box's size */
+.p-3d { position: relative; aspect-ratio: 1 / .92; overflow: hidden; }
+.about-page main .p-3d img { width: 100%; height: 100%; object-fit: cover; object-position: center 52%; transform: scale(1.12); transform-origin: 50% 50%; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.about-page main .p-card:hover .p-3d img { transform: scale(1.3); }
+.p-3d::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #010101, transparent 28%); pointer-events: none; }
+.p-card-text { padding: 8px 28px 32px; }
+.p-grid-1 .p-card-text { padding: 40px 48px; }
+.p-for { margin: 0 0 10px; font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--color-accent); }
+.p-card h3 { margin: 0 0 10px; font-size: 1.5rem; color: #fff; }
+.p-card-text p:not(.p-for) { margin: 0 0 20px; line-height: 1.7; opacity: .72; }
+.p-card a { display: inline-block; font-size: .88rem; font-weight: 700; color: #fff; text-decoration: none; border-bottom: 2px solid var(--color-primary); padding-bottom: 4px; }
+.p-center { justify-content: center; margin-top: 26px; }
+
+@media (max-width: 900px) {
+  .p-hero-img { width: 100%; top: auto; height: 58vw; background-position: center; }
+  .p-photo { min-height: 520px; }
+  .p-grid, .p-grid-3, .p-grid-1 .p-card { grid-template-columns: 1fr; }
+  .p-grid { margin-top: 40px; }
+  .products-page .p-ind { padding-bottom: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-hero-img { animation: none; }
+  .p-photo-img { transform: none; transition: none; }
+  html.js .p-photo-copy > *, html.js .p-fits li { opacity: 1; translate: 0 0; transition: none; }
+}
+
+/* keep the header solid so it stays readable over the light sections */
+body.products-page .site-header { background: #010101; }
+
+/* room for the fixed header above the hero text */
+.products-page .p-hero { min-height: calc(100svh - 58px); padding: calc(var(--header-h) + 40px) 0 64px; }
+
+/* facts strip */
+.products-page .p-facts { padding: 0; background: var(--color-primary-dark); color: #fff; }
+.p-facts ul { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0; list-style: none; margin-block: 0; }
+.p-facts li { padding: 34px 28px; text-align: center; }
+.p-facts li + li { border-left: 1px solid rgba(255,255,255,.18); }
+.p-facts strong { display: block; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; letter-spacing: -.02em; }
+.p-facts span { display: block; margin-top: 6px; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; opacity: .72; }
+
+/* seal names on the photos are shortcuts to their cards */
+.p-fits li { padding: 0; }
+.p-fits a { display: block; padding: 10px 18px; color: #fff; text-decoration: none; transition: background .25s; }
+.p-fits a:hover { background: var(--color-primary); }
+.p-fits span { margin-left: 6px; color: var(--color-accent); }
+
+.p-card { position: relative; scroll-margin: 160px; transition: border-color .3s, opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.p-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(260px circle at var(--x, 50%) var(--y, 30%), rgba(224,70,79,.2), transparent 70%); }
+.p-card:hover { border-color: rgba(224,70,79,.65); }
+.p-card:hover::after { opacity: 1; }
+.p-card a { position: relative; z-index: 1; }
+.p-card.flash { animation: p-flash 1.8s ease .3s; }
+@keyframes p-flash { 20%, 60% { box-shadow: 0 0 0 3px var(--color-primary), 0 0 50px rgba(224,70,79,.55); } }
+
+/* inside a seal */
+.p-anatomy .a-center { margin-bottom: 48px; }
+.p-anat { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; }
+.p-anat-pic { position: relative; }
+.p-anat-pic img { display: block; }
+.p-dot { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; font-family: inherit; font-weight: 700; font-size: .85rem; cursor: pointer; transition: background .3s, transform .3s; }
+.p-dot.on { background: var(--color-primary); transform: scale(1.2); }
+.p-dot.on::after { content: ""; position: absolute; inset: -2px; border: 2px solid #e0464f; border-radius: 50%; animation: p-ping 1.6s ease-out infinite; }
+@keyframes p-ping { to { transform: scale(2.1); opacity: 0; } }
+.p-parts { margin: 0; padding: 0; list-style: none; }
+.p-parts button { display: flex; gap: 20px; width: 100%; padding: 22px 20px; text-align: left; background: none; border: 0; border-left: 3px solid rgba(255,255,255,.14); color: #fff; font: inherit; cursor: pointer; opacity: .55; transition: opacity .3s, border-color .3s, background .3s; }
+.p-parts button:hover { opacity: .85; }
+.p-parts button.on { opacity: 1; border-left-color: var(--color-primary); background: linear-gradient(90deg, rgba(143,29,36,.28), transparent); }
+.p-parts b { color: var(--color-accent); font-size: .82rem; letter-spacing: .1em; padding-top: 3px; }
+.p-parts strong { display: block; font-size: 1.2rem; margin-bottom: 4px; }
+.p-parts em { display: block; font-style: normal; line-height: 1.6; font-size: .94rem; opacity: .75; }
+
+/* what to send us */
+.p-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 44px 0 0; padding: 0; list-style: none; }
+.p-steps li { padding: 30px 26px; background: #0e0e10; border: 1px solid rgba(255,255,255,.12); border-top: 3px solid var(--color-primary); }
+.p-steps b { font-size: 2.4rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #e0464f; }
+.p-steps h3 { margin: 18px 0 8px; font-size: 1.15rem; }
+.p-steps p { margin: 0; line-height: 1.65; color: rgba(255,255,255,.68); font-size: .94rem; }
+.p-steps li:nth-child(2) { transition-delay: .12s; }
+.p-steps li:nth-child(3) { transition-delay: .24s; }
+.p-steps li:nth-child(4) { transition-delay: .36s; }
+
+@media (max-width: 900px) {
+  .p-facts ul, .p-steps { grid-template-columns: repeat(2, 1fr); }
+  .p-facts li { padding: 24px 12px; }
+  .p-facts li:nth-child(3) { border-left: 0; }
+  .p-facts li:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.18); }
+  .p-anat { grid-template-columns: 1fr; gap: 24px; }
+  .p-dot { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+  .p-hero-img::after { background: linear-gradient(180deg, #010101, transparent 14%, transparent 92%, #010101); }
+}
+@media (max-width: 560px) {
+  .p-steps { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .p-dot.on::after, .p-card.flash { animation: none; } }
+
+.p-tabs { scrollbar-width: none; }
+.p-tabs::-webkit-scrollbar { display: none; }
+
+/* the page stays dark from top to bottom */
+body.products-page, .products-page main { background: #010101; }
+
+/* keep the slow zoom of the hero picture inside the hero, so it never moves over the red strip below */
+.products-page .p-hero { overflow: hidden; }
+
+/* phones: the truck artwork sits in its own band under the banner text */
+@media (max-width: 900px) { .products-page .p-hero { padding-bottom: calc(56vw + 24px); } }
+
+/* the truck artwork keeps its own shape, and all four edges melt into the page */
+.p-hero-img { aspect-ratio: 16 / 9; height: fit-content; margin: auto 0; background-size: cover; }
+.p-hero-img::after { background: linear-gradient(90deg, #010101, transparent 12%, transparent 92%, #010101), linear-gradient(180deg, #010101, transparent 14%, transparent 86%, #010101); }
+@media (max-width: 900px) { .p-hero-img { margin: 0; } }

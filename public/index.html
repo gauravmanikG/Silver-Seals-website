@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silver Seals LLP | Oil Seals Manufacturer</title>
+  <meta name="description" content="Silver Seals LLP - oil seals, achievements and enquiries." />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/industries.css?v=4" />
+</head>
+<body class="home-page">
+
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/assets/images/logo-horizontal.png" width="1549" height="384" alt="Silver Seals, since 1967" /></a>
+    <button class="nav-toggle" aria-label="Open menu">&#9776;</button>
+    <nav class="site-nav">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/products">Products</a>
+      <a href="/achievements">Achievements</a>
+      <a href="/legacy">Legacy</a>
+      <a class="feature-gallery" href="/gallery">3D Gallery</a>
+      <a href="/enquiry">Enquiry</a>
+    </nav>
+  </header>
+
+  <!-- BANNER: the videos play one after another; visitors can also swipe between them.
+       Files are in public/assets/banner/. To add another, copy a slide. -->
+  <section class="banner" aria-label="Silver Seals videos">
+    <div class="banner-track" tabindex="0">
+      <div class="banner-slide">
+        <video muted autoplay playsinline preload="auto" poster="/assets/banner/banner-1-poster.jpg">
+          <!-- phones get the lighter 720p file -->
+          <source media="(max-width: 800px)" src="/assets/banner/banner-1-mobile.mp4" type="video/mp4" />
+          <source src="/assets/banner/banner-1.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="banner-slide">
+        <video muted playsinline preload="metadata">
+          <!-- phones get the lighter 720p file -->
+          <source media="(max-width: 800px)" src="/assets/banner/banner-2-mobile.mp4" type="video/mp4" />
+          <source src="/assets/banner/banner-2.mp4" type="video/mp4" />
+        </video>
+        <!-- end card: replaces the plain-text "SILVER SEALS" baked into the last second of the video (js/main.js pauses the video just before it) -->
+        <div class="banner-end" aria-hidden="true">
+          <span>The journey of precision</span>
+          <img class="wm" src="/assets/images/wordmark.png?v=2" width="1238" height="169" alt="Silver Seals" />
+          <em>Great performance starts within.</em>
+        </div>
+      </div>
+    </div>
+    <div class="banner-dots"></div>
+  </section>
+
+  <!-- INDUSTRIES: panels open on hover, tap or keyboard (js/industries.js) -->
+  <section class="industries" aria-labelledby="industries-title">
+    <div class="ind-wrap">
+      <header class="ind-head reveal">
+        <p class="ind-eyebrow">Industries we serve</p>
+        <h2 id="industries-title">Sealing solutions <span>for every move</span></h2>
+        <p><img class="wm" src="/assets/images/wordmark.png?v=2" width="1238" height="169" alt="Silver Seals" /> provides sealing solutions for two-wheelers, three-wheelers, passenger vehicles, commercial vehicles, agriculture, construction and industrial applications. Our seals and gaskets help retain lubricants, prevent leakage and protect essential components from dust, dirt and moisture.</p>
+      </header>
+      <div class="ind-row reveal">
+        <article class="ind is-open">
+          <span class="ind-num" aria-hidden="true">01</span>
+          <svg class="ind-icon" viewBox="0 0 120 68" aria-hidden="true"><path pathLength="1" d="M12 38q8-10 24-6M24 49h30l-5-11"/><path pathLength="1" d="M31 29h25q6-9 15-9h7l6 9q-7 9-19 9H48q-9-4-17-9z"/><path pathLength="1" d="M54 49h13l12-16M96 49L78 20l-3-8h-8M82 39a17 17 0 0 1 27 3M83 22q9 0 8 8"/><circle pathLength="1" cx="24" cy="49" r="13"/><circle pathLength="1" cx="24" cy="49" r="4"/><circle pathLength="1" cx="96" cy="49" r="13"/><circle pathLength="1" cx="96" cy="49" r="4"/></svg>
+          <h3><button type="button">Two Wheelers</button></h3>
+          <div class="ind-body">
+            <p>Seals for motorcycles and scooters, helping keep oil in and road dust, dirt and water out.</p>
+            <ul><li>Front fork</li><li>Engine</li><li>Wheels</li></ul>
+            <a href="/enquiry">Discuss your application <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+        <article class="ind">
+          <span class="ind-num" aria-hidden="true">02</span>
+          <svg class="ind-icon" viewBox="0 0 120 68" aria-hidden="true"><path pathLength="1" d="M33 15q3-10 15-10h40q14 0 15 13l3 31h-5M33 15L23 35q-11 2-11 13v3h2"/><path pathLength="1" d="M23 35h19v15h33a13 13 0 0 1 26-1"/><path pathLength="1" d="M45 5v30h-3M75 5v28h30M33 27l9 3M54 28v14h14M16 41h5"/><circle pathLength="1" cx="23" cy="53" r="9"/><circle pathLength="1" cx="23" cy="53" r="3.2"/><circle pathLength="1" cx="88" cy="51" r="11"/><circle pathLength="1" cx="88" cy="51" r="4.4"/></svg>
+          <h3><button type="button">Three Wheelers</button></h3>
+          <div class="ind-body">
+            <p>Sealing solutions for passenger and goods three-wheelers, supporting engine, transmission and wheel applications.</p>
+            <ul><li>Engine</li><li>Transmission</li><li>Wheels</li></ul>
+            <a href="/enquiry">Discuss your application <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+        <article class="ind">
+          <span class="ind-num" aria-hidden="true">03</span>
+          <svg class="ind-icon" viewBox="0 0 120 68" aria-hidden="true"><path pathLength="1" d="M12 48H8V37q0-4 5-5l17-4 12-12q3-3 8-3h22q5 0 9 4l11 11 15 3q5 1 5 6v11h-9"/><path pathLength="1" d="M32 48h46M37 28l9-9h13v9zM66 19h7l10 9H66z"/><circle pathLength="1" cx="22" cy="48" r="9"/><circle pathLength="1" cx="22" cy="48" r="3.6"/><circle pathLength="1" cx="89" cy="48" r="9"/><circle pathLength="1" cx="89" cy="48" r="3.6"/></svg>
+          <h3><button type="button">Passenger Vehicles</button></h3>
+          <div class="ind-body">
+            <p>Seals and gaskets for cars and other passenger vehicles, supporting engine, transmission and wheel applications.</p>
+            <ul><li>Engine</li><li>Transmission</li><li>Wheels</li></ul>
+            <a href="/enquiry">Discuss your application <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+        <article class="ind">
+          <span class="ind-num" aria-hidden="true">04</span>
+          <svg class="ind-icon" viewBox="0 0 120 68" aria-hidden="true"><path pathLength="1" d="M48 46V9h60v37"/><path pathLength="1" d="M48 18H29q-4 0-6 3l-9 14q-2 3-2 6v9h6M37 50h37M96 50h12v-4H48"/><path pathLength="1" d="M42 24H31l-7 11h18z"/><circle pathLength="1" cx="28" cy="50" r="9"/><circle pathLength="1" cx="28" cy="50" r="3.6"/><circle pathLength="1" cx="85" cy="50" r="9"/><circle pathLength="1" cx="85" cy="50" r="3.6"/></svg>
+          <h3><button type="button">Commercial Vehicles</button></h3>
+          <div class="ind-body">
+            <p>Sealing solutions for trucks and light and small commercial vehicles, helping protect engines, gearboxes, axles and wheel hubs.</p>
+            <ul><li>Gearboxes</li><li>Axles</li><li>Wheel hubs</li></ul>
+            <a href="/enquiry">Discuss your application <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+        <article class="ind">
+          <span class="ind-num" aria-hidden="true">05</span>
+          <svg class="ind-icon" viewBox="0 0 120 68" aria-hidden="true"><path pathLength="1" d="M43 33V7h27l8 26"/><path pathLength="1" d="M50 13h17l5 17H50z"/><path pathLength="1" d="M70 33h31q4 0 4 4v9h-5M56 46h25M99 33V15h-4"/><path pathLength="1" d="M17 39a18 18 0 0 1 28-8"/><circle pathLength="1" cx="35" cy="44" r="16"/><circle pathLength="1" cx="35" cy="44" r="6.4"/><circle pathLength="1" cx="91" cy="51" r="9"/><circle pathLength="1" cx="91" cy="51" r="3.6"/></svg>
+          <h3><button type="button">Agriculture &amp; Tractors</button></h3>
+          <div class="ind-body">
+            <p>Sealing solutions that help retain lubrication and protect tractors and agricultural machinery from dust, mud and moisture.</p>
+            <ul><li>Lubricant retention</li><li>Dust and mud</li><li>Moisture</li></ul>
+            <a href="/enquiry">Discuss your application <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+        <article class="ind">
+          <span class="ind-num" aria-hidden="true">06</span>
+          <svg class="ind-icon" viewBox="0 0 120 68" aria-hidden="true"><path pathLength="1" d="M14 50h62a7 7 0 0 1 0 14H14a7 7 0 0 1 0-14z"/><path pathLength="1" d="M22 50V32h12V18h22l6 14v18"/><path pathLength="1" d="M40 23h13l4 10H40z"/><path pathLength="1" d="M58 34L80 8l22 22-5 4L80 18 63 40"/><path pathLength="1" d="M95 33l14-2-2 14q-9 5-18-1z"/><path pathLength="1" d="M16 57h2M31 57h2M45 57h2M59 57h2M73 57h2"/></svg>
+          <h3><button type="button">Construction &amp; Earthmoving</button></h3>
+          <div class="ind-body">
+            <p>Seals and gaskets for machinery operating in demanding conditions, helping control leakage and keep contaminants out.</p>
+            <ul><li>Leak control</li><li>Contaminant exclusion</li></ul>
+            <a href="/enquiry">Discuss your application <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+        <article class="ind">
+          <span class="ind-num" aria-hidden="true">07</span>
+          <svg class="ind-icon" viewBox="0 0 120 68" aria-hidden="true"><path pathLength="1" d="M18 62V30l22 13V30l22 13V30l22 13V8h18v54"/><path pathLength="1" d="M10 62h100"/><path pathLength="1" d="M28 52h8M50 52h8M72 52h8M92 20h2M92 32h2"/></svg>
+          <h3><button type="button">Industrial</button></h3>
+          <div class="ind-body">
+            <p>Seals and gaskets for industrial machinery and equipment, helping retain lubricants, prevent leakage and keep out dust and dirt.</p>
+            <ul><li>Machinery</li><li>Lubricant retention</li><li>Leak prevention</li></ul>
+            <a href="/enquiry">Discuss your application <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVERY INDUSTRY: each industry orbits the Silver Seals logo with its own icon. CSS only. -->
+  <section class="every" aria-labelledby="every-title">
+    <div class="every-copy">
+      <p class="ind-eyebrow">One seal maker, every industry</p>
+      <h2 id="every-title">Every turning shaft deserves a <em class="every-name"><img class="wm wm-one" src="/assets/images/wordmark.png?v=2" width="1238" height="169" alt="Silver Seal" />.</em></h2>
+      <p>From two-wheelers to heavy machinery, if there is a shaft turning and a lubricant to keep in, <img class="wm" src="/assets/images/wordmark.png?v=2" width="1238" height="169" alt="Silver Seals" /> has been sealing it since 1967.</p>
+    </div>
+    <div class="every-orbit" role="img" aria-label="The Silver Seals logo surrounded by the industries we serve: two wheelers, three wheelers, passenger vehicles, commercial vehicles, agriculture and tractors, construction and earthmoving, and industrial machinery.">
+      <span class="pulse"></span><span class="pulse p2"></span><span class="pulse p3"></span>
+      <div class="every-core"><img src="/assets/images/logo-horizontal.png" width="1549" height="384" alt="" /></div>
+      <div class="every-ring" aria-hidden="true">
+        <div class="every-node" style="--i:0"><div class="every-badge"><span class="every-pic"><svg viewBox="0 0 120 68" aria-hidden="true"><path d="M12 38q8-10 24-6M24 49h30l-5-11"/><path d="M31 29h25q6-9 15-9h7l6 9q-7 9-19 9H48q-9-4-17-9z"/><path d="M54 49h13l12-16M96 49L78 20l-3-8h-8M82 39a17 17 0 0 1 27 3M83 22q9 0 8 8"/><circle cx="24" cy="49" r="13"/><circle cx="24" cy="49" r="4"/><circle cx="96" cy="49" r="13"/><circle cx="96" cy="49" r="4"/></svg></span><b>Two Wheelers</b></div></div>
+        <div class="every-node" style="--i:1"><div class="every-badge"><span class="every-pic"><svg viewBox="0 0 120 68" aria-hidden="true"><path d="M33 15q3-10 15-10h40q14 0 15 13l3 31h-5M33 15L23 35q-11 2-11 13v3h2"/><path d="M23 35h19v15h33a13 13 0 0 1 26-1"/><path d="M45 5v30h-3M75 5v28h30M33 27l9 3M54 28v14h14M16 41h5"/><circle cx="23" cy="53" r="9"/><circle cx="23" cy="53" r="3.2"/><circle cx="88" cy="51" r="11"/><circle cx="88" cy="51" r="4.4"/></svg></span><b>Three Wheelers</b></div></div>
+        <div class="every-node" style="--i:2"><div class="every-badge"><span class="every-pic"><svg viewBox="0 0 120 68" aria-hidden="true"><path d="M12 48H8V37q0-4 5-5l17-4 12-12q3-3 8-3h22q5 0 9 4l11 11 15 3q5 1 5 6v11h-9"/><path d="M32 48h46M37 28l9-9h13v9zM66 19h7l10 9H66z"/><circle cx="22" cy="48" r="9"/><circle cx="22" cy="48" r="3.6"/><circle cx="89" cy="48" r="9"/><circle cx="89" cy="48" r="3.6"/></svg></span><b>Passenger Vehicles</b></div></div>
+        <div class="every-node" style="--i:3"><div class="every-badge"><span class="every-pic"><svg viewBox="0 0 120 68" aria-hidden="true"><path d="M48 46V9h60v37"/><path d="M48 18H29q-4 0-6 3l-9 14q-2 3-2 6v9h6M37 50h37M96 50h12v-4H48"/><path d="M42 24H31l-7 11h18z"/><circle cx="28" cy="50" r="9"/><circle cx="28" cy="50" r="3.6"/><circle cx="85" cy="50" r="9"/><circle cx="85" cy="50" r="3.6"/></svg></span><b>Commercial Vehicles</b></div></div>
+        <div class="every-node" style="--i:4"><div class="every-badge"><span class="every-pic"><svg viewBox="0 0 120 68" aria-hidden="true"><path d="M43 33V7h27l8 26"/><path d="M50 13h17l5 17H50z"/><path d="M70 33h31q4 0 4 4v9h-5M56 46h25M99 33V15h-4"/><path d="M17 39a18 18 0 0 1 28-8"/><circle cx="35" cy="44" r="16"/><circle cx="35" cy="44" r="6.4"/><circle cx="91" cy="51" r="9"/><circle cx="91" cy="51" r="3.6"/></svg></span><b>Agriculture &amp; Tractors</b></div></div>
+        <div class="every-node" style="--i:5"><div class="every-badge"><span class="every-pic"><svg viewBox="0 0 120 68" aria-hidden="true"><path d="M14 50h62a7 7 0 0 1 0 14H14a7 7 0 0 1 0-14z"/><path d="M22 50V32h12V18h22l6 14v18"/><path d="M40 23h13l4 10H40z"/><path d="M58 34L80 8l22 22-5 4L80 18 63 40"/><path d="M95 33l14-2-2 14q-9 5-18-1z"/><path d="M16 57h2M31 57h2M45 57h2M59 57h2M73 57h2"/></svg></span><b>Construction &amp; Earthmoving</b></div></div>
+        <div class="every-node" style="--i:6"><div class="every-badge"><span class="every-pic"><svg viewBox="0 0 120 68" aria-hidden="true"><path d="M18 62V30l22 13V30l22 13V30l22 13V8h18v54"/><path d="M10 62h100"/><path d="M28 52h8M50 52h8M72 52h8M92 20h2M92 32h2"/></svg></span><b>Industrial</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS: logos are cropped from one sheet (assets/images/brands/brand-sheet.png) with CSS; lanes scroll sideways -->
+  <section class="brands" aria-labelledby="brands-title">
+    <div class="brands-head">
+      <p class="ind-eyebrow">Brands we serve</p>
+      <h2 id="brands-title">A best fit for the <span>names that move the world</span></h2>
+      <p>Our oil seals are made to suit the engines, gearboxes and axles of leading commercial vehicle, passenger vehicle and two-wheeler brands across Asia, Europe and the Americas.</p>
+    </div>
+      <div class="brand-lane">
+        <h3 class="brand-lane-title"><span>Asia</span>Asian applications</h3>
+        <div class="brand-marquee" style="--dur:51s">
+          <div class="brand-track">
+            <div class="brand-set"><span class="brand-logo" role="img" aria-label="Tata" style="--w:100;aspect-ratio:143/128;background-size:1995.804% auto;background-position:1.586% 13.073%"></span><span class="brand-logo" role="img" aria-label="Eicher" style="--w:133;aspect-ratio:190/158;background-size:1502.105% auto;background-position:10.998% 12.021%"></span><span class="brand-logo" role="img" aria-label="Ashok Leyland" style="--w:222;aspect-ratio:317/114;background-size:900.315% auto;background-position:21.246% 14.094%"></span><span class="brand-logo" role="img" aria-label="Mazda" style="--w:92;aspect-ratio:131/146;background-size:2178.626% auto;background-position:34.080% 12.759%"></span><span class="brand-logo" role="img" aria-label="Force" style="--w:170;aspect-ratio:243/60;background-size:1174.486% auto;background-position:44.006% 15.329%"></span><span class="brand-logo" role="img" aria-label="Suzuki" style="--w:114;aspect-ratio:163/123;background-size:1750.920% auto;background-position:54.924% 14.201%"></span><span class="brand-logo" role="img" aria-label="Toyota" style="--w:108;aspect-ratio:154/120;background-size:1853.247% auto;background-position:64.481% 13.238%"></span><span class="brand-logo" role="img" aria-label="Hero" style="--w:192;aspect-ratio:274/103;background-size:1041.606% auto;background-position:78.411% 14.464%"></span><span class="brand-logo" role="img" aria-label="Bajaj" style="--w:98;aspect-ratio:140/143;background-size:2038.571% auto;background-position:88.136% 13.758%"></span><span class="brand-logo" role="img" aria-label="TVS" style="--w:124;aspect-ratio:177/114;background-size:1612.429% auto;background-position:98.506% 13.926%"></span></div>
+            <div class="brand-set" aria-hidden="true"><span class="brand-logo" role="img" aria-label="Tata" style="--w:100;aspect-ratio:143/128;background-size:1995.804% auto;background-position:1.586% 13.073%"></span><span class="brand-logo" role="img" aria-label="Eicher" style="--w:133;aspect-ratio:190/158;background-size:1502.105% auto;background-position:10.998% 12.021%"></span><span class="brand-logo" role="img" aria-label="Ashok Leyland" style="--w:222;aspect-ratio:317/114;background-size:900.315% auto;background-position:21.246% 14.094%"></span><span class="brand-logo" role="img" aria-label="Mazda" style="--w:92;aspect-ratio:131/146;background-size:2178.626% auto;background-position:34.080% 12.759%"></span><span class="brand-logo" role="img" aria-label="Force" style="--w:170;aspect-ratio:243/60;background-size:1174.486% auto;background-position:44.006% 15.329%"></span><span class="brand-logo" role="img" aria-label="Suzuki" style="--w:114;aspect-ratio:163/123;background-size:1750.920% auto;background-position:54.924% 14.201%"></span><span class="brand-logo" role="img" aria-label="Toyota" style="--w:108;aspect-ratio:154/120;background-size:1853.247% auto;background-position:64.481% 13.238%"></span><span class="brand-logo" role="img" aria-label="Hero" style="--w:192;aspect-ratio:274/103;background-size:1041.606% auto;background-position:78.411% 14.464%"></span><span class="brand-logo" role="img" aria-label="Bajaj" style="--w:98;aspect-ratio:140/143;background-size:2038.571% auto;background-position:88.136% 13.758%"></span><span class="brand-logo" role="img" aria-label="TVS" style="--w:124;aspect-ratio:177/114;background-size:1612.429% auto;background-position:98.506% 13.926%"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="brand-lane">
+        <h3 class="brand-lane-title"><span>Europe</span>European applications</h3>
+        <div class="brand-marquee reverse" style="--dur:52s">
+          <div class="brand-track">
+            <div class="brand-set"><span class="brand-logo" role="img" aria-label="Mercedes-Benz" style="--w:162;aspect-ratio:231/137;background-size:1235.498% auto;background-position:0.648% 51.754%"></span><span class="brand-logo" role="img" aria-label="Volvo" style="--w:110;aspect-ratio:157/150;background-size:1817.834% auto;background-position:12.607% 50.865%"></span><span class="brand-logo" role="img" aria-label="Scania" style="--w:158;aspect-ratio:225/137;background-size:1268.444% auto;background-position:23.127% 50.813%"></span><span class="brand-logo" role="img" aria-label="MAN" style="--w:132;aspect-ratio:188/151;background-size:1518.085% auto;background-position:35.484% 50.909%"></span><span class="brand-logo" role="img" aria-label="BPW" style="--w:118;aspect-ratio:168/166;background-size:1698.810% auto;background-position:47.059% 51.667%"></span><span class="brand-logo" role="img" aria-label="Mercedes-Benz" style="--w:162;aspect-ratio:231/137;background-size:1235.498% auto;background-position:0.648% 51.754%"></span><span class="brand-logo" role="img" aria-label="Volvo" style="--w:110;aspect-ratio:157/150;background-size:1817.834% auto;background-position:12.607% 50.865%"></span><span class="brand-logo" role="img" aria-label="Scania" style="--w:158;aspect-ratio:225/137;background-size:1268.444% auto;background-position:23.127% 50.813%"></span><span class="brand-logo" role="img" aria-label="MAN" style="--w:132;aspect-ratio:188/151;background-size:1518.085% auto;background-position:35.484% 50.909%"></span><span class="brand-logo" role="img" aria-label="BPW" style="--w:118;aspect-ratio:168/166;background-size:1698.810% auto;background-position:47.059% 51.667%"></span></div>
+            <div class="brand-set" aria-hidden="true"><span class="brand-logo" role="img" aria-label="Mercedes-Benz" style="--w:162;aspect-ratio:231/137;background-size:1235.498% auto;background-position:0.648% 51.754%"></span><span class="brand-logo" role="img" aria-label="Volvo" style="--w:110;aspect-ratio:157/150;background-size:1817.834% auto;background-position:12.607% 50.865%"></span><span class="brand-logo" role="img" aria-label="Scania" style="--w:158;aspect-ratio:225/137;background-size:1268.444% auto;background-position:23.127% 50.813%"></span><span class="brand-logo" role="img" aria-label="MAN" style="--w:132;aspect-ratio:188/151;background-size:1518.085% auto;background-position:35.484% 50.909%"></span><span class="brand-logo" role="img" aria-label="BPW" style="--w:118;aspect-ratio:168/166;background-size:1698.810% auto;background-position:47.059% 51.667%"></span><span class="brand-logo" role="img" aria-label="Mercedes-Benz" style="--w:162;aspect-ratio:231/137;background-size:1235.498% auto;background-position:0.648% 51.754%"></span><span class="brand-logo" role="img" aria-label="Volvo" style="--w:110;aspect-ratio:157/150;background-size:1817.834% auto;background-position:12.607% 50.865%"></span><span class="brand-logo" role="img" aria-label="Scania" style="--w:158;aspect-ratio:225/137;background-size:1268.444% auto;background-position:23.127% 50.813%"></span><span class="brand-logo" role="img" aria-label="MAN" style="--w:132;aspect-ratio:188/151;background-size:1518.085% auto;background-position:35.484% 50.909%"></span><span class="brand-logo" role="img" aria-label="BPW" style="--w:118;aspect-ratio:168/166;background-size:1698.810% auto;background-position:47.059% 51.667%"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="brand-lane">
+        <h3 class="brand-lane-title"><span>Americas</span>American applications</h3>
+        <div class="brand-marquee" style="--dur:62s">
+          <div class="brand-track">
+            <div class="brand-set"><span class="brand-logo" role="img" aria-label="Freightliner" style="--w:205;aspect-ratio:293/126;background-size:974.061% auto;background-position:11.441% 90.085%"></span><span class="brand-logo" role="img" aria-label="Kenworth" style="--w:178;aspect-ratio:254/68;background-size:1123.622% auto;background-position:25.923% 88.288%"></span><span class="brand-logo" role="img" aria-label="Navistar" style="--w:208;aspect-ratio:297/68;background-size:960.943% auto;background-position:41.416% 88.288%"></span><span class="brand-logo" role="img" aria-label="DAF" style="--w:182;aspect-ratio:260/88;background-size:1097.692% auto;background-position:56.130% 88.095%"></span><span class="brand-logo" role="img" aria-label="SAF" style="--w:108;aspect-ratio:154/114;background-size:1853.247% auto;background-position:67.815% 89.513%"></span><span class="brand-logo" role="img" aria-label="Freightliner" style="--w:205;aspect-ratio:293/126;background-size:974.061% auto;background-position:11.441% 90.085%"></span><span class="brand-logo" role="img" aria-label="Kenworth" style="--w:178;aspect-ratio:254/68;background-size:1123.622% auto;background-position:25.923% 88.288%"></span><span class="brand-logo" role="img" aria-label="Navistar" style="--w:208;aspect-ratio:297/68;background-size:960.943% auto;background-position:41.416% 88.288%"></span><span class="brand-logo" role="img" aria-label="DAF" style="--w:182;aspect-ratio:260/88;background-size:1097.692% auto;background-position:56.130% 88.095%"></span><span class="brand-logo" role="img" aria-label="SAF" style="--w:108;aspect-ratio:154/114;background-size:1853.247% auto;background-position:67.815% 89.513%"></span></div>
+            <div class="brand-set" aria-hidden="true"><span class="brand-logo" role="img" aria-label="Freightliner" style="--w:205;aspect-ratio:293/126;background-size:974.061% auto;background-position:11.441% 90.085%"></span><span class="brand-logo" role="img" aria-label="Kenworth" style="--w:178;aspect-ratio:254/68;background-size:1123.622% auto;background-position:25.923% 88.288%"></span><span class="brand-logo" role="img" aria-label="Navistar" style="--w:208;aspect-ratio:297/68;background-size:960.943% auto;background-position:41.416% 88.288%"></span><span class="brand-logo" role="img" aria-label="DAF" style="--w:182;aspect-ratio:260/88;background-size:1097.692% auto;background-position:56.130% 88.095%"></span><span class="brand-logo" role="img" aria-label="SAF" style="--w:108;aspect-ratio:154/114;background-size:1853.247% auto;background-position:67.815% 89.513%"></span><span class="brand-logo" role="img" aria-label="Freightliner" style="--w:205;aspect-ratio:293/126;background-size:974.061% auto;background-position:11.441% 90.085%"></span><span class="brand-logo" role="img" aria-label="Kenworth" style="--w:178;aspect-ratio:254/68;background-size:1123.622% auto;background-position:25.923% 88.288%"></span><span class="brand-logo" role="img" aria-label="Navistar" style="--w:208;aspect-ratio:297/68;background-size:960.943% auto;background-position:41.416% 88.288%"></span><span class="brand-logo" role="img" aria-label="DAF" style="--w:182;aspect-ratio:260/88;background-size:1097.692% auto;background-position:56.130% 88.095%"></span><span class="brand-logo" role="img" aria-label="SAF" style="--w:108;aspect-ratio:154/114;background-size:1853.247% auto;background-position:67.815% 89.513%"></span></div>
+          </div>
+        </div>
+      </div>
+    <p class="brands-note">Brand names and logos belong to their respective owners and are shown only to indicate the applications our seals suit.</p>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; <span id="year"></span> <img class="wm" src="/assets/images/wordmark.png?v=2" width="1238" height="169" alt="Silver Seals" /> LLP. All rights reserved.</span>
+      <a href="/enquiry">Contact us</a>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/industries.js"></script>
+</body>
+</html>

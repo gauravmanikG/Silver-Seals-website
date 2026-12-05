@@ -1,0 +1,40 @@
+[Unit]
+Description=Silver Seals website (Node.js)
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=silverseals
+Group=silverseals
+WorkingDirectory=/srv/silverseals/current
+ExecStart=/usr/bin/node server/index.js
+Environment=NODE_ENV=production
+
+# Keep it up: restart 2 s after any stop, and never give up retrying
+Restart=always
+RestartSec=2
+StartLimitIntervalSec=0
+
+# Clean shutdown: the app finishes requests in progress (it exits within 10 s)
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+# Resource guard on a 4 GB machine
+MemoryMax=1G
+LimitNOFILE=65536
+
+# Sandboxing: the app can read its files but cannot change the system
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

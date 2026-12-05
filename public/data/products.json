@@ -1,0 +1,52 @@
+[
+  {
+    "id": "fork-seal",
+    "name": "Fork Seal",
+    "model": "/models/fork-seal.glb"
+  },
+  {
+    "id": "dust-seal",
+    "name": "Dust Seal",
+    "model": "/models/dust-seal.glb"
+  },
+  {
+    "id": "crankshaft-seal",
+    "name": "Crankshaft Seal",
+    "model": "/models/crankshaft-seal.glb"
+  },
+  {
+    "id": "pinion-seal",
+    "name": "Pinion Seal",
+    "model": "/models/pinion-seal.glb"
+  },
+  {
+    "id": "gearbox-seal",
+    "name": "Gearbox Seal",
+    "model": "/models/gearbox-seal.glb"
+  },
+  {
+    "id": "hub-seal",
+    "name": "Hub Seal",
+    "model": "/models/hub-seal.glb"
+  },
+  {
+    "id": "axle-wheel-seal",
+    "name": "Axle / Wheel Seal",
+    "model": "/models/axle-wheel-seal.glb"
+  },
+  {
+    "id": "combi-seal",
+    "name": "Combi Seal",
+    "model": "/models/combi-seal.glb"
+  },
+  {
+    "id": "cassette-seal",
+    "name": "Cassette Seal",
+    "model": "/models/cassette-seal.glb"
+  },
+  {
+    "id": "hydraulic-kit",
+    "name": "Hydraulic Kit",
+    "model": "/models/hydraulic-kit.glb"
+  }
+]
