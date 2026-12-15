@@ -1,52 +1,67 @@
 [
   {
-    "id": "fork-seal",
-    "name": "Fork Seal",
-    "model": "/models/fork-seal.glb"
+    "id": "fork-oil-seals",
+    "name": "Fork Oil Seals",
+    "model": "/models/fork-oil-seals.glb"
   },
   {
-    "id": "dust-seal",
-    "name": "Dust Seal",
-    "model": "/models/dust-seal.glb"
+    "id": "fork-dust-seals",
+    "name": "Fork Dust Seals",
+    "model": "/models/fork-dust-seals.glb"
   },
   {
-    "id": "crankshaft-seal",
-    "name": "Crankshaft Seal",
-    "model": "/models/crankshaft-seal.glb"
+    "id": "pinion-seals",
+    "name": "Pinion Seals",
+    "model": "/models/pinion-seals.glb"
   },
   {
-    "id": "pinion-seal",
-    "name": "Pinion Seal",
-    "model": "/models/pinion-seal.glb"
+    "id": "crankshaft-seals",
+    "name": "Crankshaft Seals",
+    "model": "/models/crankshaft-seals.glb"
   },
   {
-    "id": "gearbox-seal",
-    "name": "Gearbox Seal",
-    "model": "/models/gearbox-seal.glb"
+    "id": "gearbox-seals",
+    "name": "Gearbox Seals",
+    "model": "/models/gearbox-seals.glb"
   },
   {
-    "id": "hub-seal",
-    "name": "Hub Seal",
-    "model": "/models/hub-seal.glb"
+    "id": "hub-seals",
+    "name": "Hub Seals",
+    "model": "/models/hub-seals.glb"
   },
   {
-    "id": "axle-wheel-seal",
-    "name": "Axle / Wheel Seal",
-    "model": "/models/axle-wheel-seal.glb"
+    "id": "axle-seals",
+    "name": "Axle Seals",
+    "model": "/models/axle-seals.glb"
   },
   {
-    "id": "combi-seal",
-    "name": "Combi Seal",
-    "model": "/models/combi-seal.glb"
+    "id": "combi-seals",
+    "name": "Combi Seals",
+    "model": "/models/combi-seals.glb"
   },
   {
-    "id": "cassette-seal",
-    "name": "Cassette Seal",
-    "model": "/models/cassette-seal.glb"
+    "id": "cassette-seals",
+    "name": "Cassette Seals",
+    "model": "/models/cassette-seals.glb"
   },
   {
-    "id": "hydraulic-kit",
-    "name": "Hydraulic Kit",
-    "model": "/models/hydraulic-kit.glb"
+    "id": "hydraulic-seal-kits",
+    "name": "Hydraulic Seal Kits",
+    "model": "/models/hydraulic-seal-kits.glb"
+  },
+  {
+    "id": "main-shaft-seals",
+    "name": "Main Shaft Seals",
+    "model": "/models/main-shaft-seals.glb"
+  },
+  {
+    "id": "rear-wheel-seals",
+    "name": "Rear Wheel Seals",
+    "model": "/models/rear-wheel-seals.glb"
+  },
+  {
+    "id": "valve-stem-seals",
+    "name": "Valve Stem Seals",
+    "model": "/models/valve-stem-seals.glb"
   }
 ]

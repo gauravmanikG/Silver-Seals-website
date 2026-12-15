@@ -115,7 +115,7 @@ html.js .ind:not(.is-open) .ind-body { display: none; }
 html.js .industries .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
 html.js .industries .reveal.is-visible { opacity: 1; transform: none; }
 
-/* small laptops: seven panels leave less width, so give the open one more room */
+/* small laptops: eight panels leave less width, so give the open one more room */
 @media (min-width: 961px) and (max-width: 1200px) {
   .ind-row { gap: 8px; height: 600px; }
   .ind { padding: 24px 16px; }
@@ -146,7 +146,7 @@ html.js .industries .reveal.is-visible { opacity: 1; transform: none; }
   --orbit: min(600px, 92vw);
   --r: calc(var(--orbit) * 0.4);
   --badge: calc(var(--orbit) * 0.135);
-  --step: calc(360deg / 7); /* one step per industry in the ring */
+  --step: calc(360deg / 8); /* one step per industry in the ring */
   display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem;
   padding: 5rem max(1.5rem, 6vw); overflow: hidden;
   background: radial-gradient(circle at 70% 50%, #343a41, var(--color-steel) 65%);
@@ -247,7 +247,7 @@ html.js .industries .reveal.is-visible { opacity: 1; transform: none; }
   opacity: 0.72; filter: grayscale(0.2); transition: opacity 0.3s, transform 0.3s, filter 0.3s;
 }
 .brand-logo:hover { opacity: 1; filter: none; transform: scale(1.12); }
-.brands-note { max-width: 46rem; margin: 3rem auto 0; padding: 0 1.5rem; text-align: center; font-size: 0.78rem; color: #6f7378; }
+.brands-note { max-width: 46rem; margin: 3rem auto 0; padding: 0 1.5rem; text-align: center; font-size: 0.78rem; font-weight: 600; color: #fff; }
 @keyframes brand-scroll { to { transform: translateX(-50%); } }
 @media (max-width: 700px) { .brands { --k: 0.55px; padding-top: 3.5rem; } }
 @media (prefers-reduced-motion: reduce) {
@@ -260,3 +260,6 @@ html.js .industries .reveal.is-visible { opacity: 1; transform: none; }
 /* headline name in the logo lettering; the picture is cropped before the last "s" to read "Silver Seal" */
 .every-name { display: inline-block; font-style: normal; white-space: nowrap; }
 html body img.wm.wm-one { width: calc(0.76em * 1121 / 169); object-fit: cover; object-position: left; }
+
+/* an open panel is a link to that industry's products (js/industries.js) */
+html.js .ind.is-open:has(.ind-body a) { cursor: pointer; }

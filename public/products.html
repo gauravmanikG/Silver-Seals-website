@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Products | Silver Seals LLP</title>
-  <meta name="description" content="Oil seals for two wheelers, automotive, heavy duty, agricultural and construction vehicles." />
-  <link rel="stylesheet" href="/css/style.css" />
-  <link rel="stylesheet" href="/css/about.css" />
-  <link rel="stylesheet" href="/css/products.css?v=17" />
+  <meta name="description" content="Silver Seals product range for Domestic, European, Latin American and North American markets: oil and shaft seals, cassette and combi seals, valve stem seals, gaskets, O-rings and wheel-end components." />
+  <link rel="stylesheet" href="/css/style.css?v=3" />
+  <link rel="stylesheet" href="/css/about.css?v=4" />
+  <link rel="stylesheet" href="/css/products.css?v=42" />
+  <link rel="preload" href="/data/catalogue.json" as="fetch" crossorigin />
 </head>
 <body class="about-page products-page">
 
@@ -27,217 +28,179 @@
 
   <main>
     <section class="p-hero">
-      <div class="p-hero-img"></div>
+      <figure class="p-hero-media"><img src="/assets/images/products-hero.jpg?v=2" width="1316" height="1052" alt="Black oil seals and a metal ring on a white podium, with a world map and a red ribbon behind" fetchpriority="high" /></figure>
       <div class="a-wrap p-hero-copy">
-        <p class="eyebrow rise">Our products</p>
-        <h1 class="rise">Oil seals for every move</h1>
-        <p class="a-tagline rise">Sealing reliability into every journey.</p>
-        <p class="a-lede rise">Two wheelers, automotive, heavy duty, agricultural and construction vehicles. See the seals we make for each.</p>
+        <p class="eyebrow rise">Silver Seals Products</p>
+        <h1 class="rise">Built around the journey.</h1>
+        <p class="a-lede rise">Sealing solutions for vehicles on the move. Fifty product categories across Domestic, European, Latin American and North American markets.</p>
         <div class="a-actions rise">
-          <a class="btn" href="#two-wheelers">Explore the range</a>
+          <a class="btn" href="#markets">Discover products</a>
           <a class="btn btn-line" href="/enquiry">Send an enquiry</a>
         </div>
       </div>
     </section>
 
-    <section class="p-facts" aria-label="At a glance">
-      <ul class="a-wrap">
-        <li><strong>1967</strong><span>Sealing since</span></li>
-        <li><strong>5</strong><span>Vehicle industries</span></li>
-        <li><strong>10</strong><span>Seal types shown here</span></li>
-        <li><strong class="p-word">Custom</strong><span>Designed to your requirement</span></li>
-      </ul>
+    <div class="p-marquee" aria-hidden="true"><div class="p-marquee-track"><span>Oil seals</span><span>O-rings</span><span>Gaskets</span><span>ABS rings</span><span>Valve stem seals</span><span>Cassette seals</span><span>Combi seals</span><span>Hydraulic seals</span><span>Oil seals</span><span>O-rings</span><span>Gaskets</span><span>ABS rings</span><span>Valve stem seals</span><span>Cassette seals</span><span>Combi seals</span><span>Hydraulic seals</span><span>Oil seals</span><span>O-rings</span><span>Gaskets</span><span>ABS rings</span><span>Valve stem seals</span><span>Cassette seals</span><span>Combi seals</span><span>Hydraulic seals</span><span>Oil seals</span><span>O-rings</span><span>Gaskets</span><span>ABS rings</span><span>Valve stem seals</span><span>Cassette seals</span><span>Combi seals</span><span>Hydraulic seals</span></div></div>
+
+    <!-- MARKETS: one card per market, filled from /data/catalogue.json by js/products.js -->
+    <section id="markets" class="p-markets">
+      <div class="a-wrap">
+        <div class="p-markets-head reveal">
+          <p class="eyebrow">Four markets. One focus on the right fit.</p>
+          <h2>Precision where performance depends on the details.</h2>
+          <p>Each market has its own catalogue, built around the vehicles and applications found there. Pick a market to see only its products, or browse the full range and filter by industry and product type.</p>
+        </div>
+        <div class="p-market-grid" id="market-grid"></div>
+      </div>
     </section>
 
-    <nav class="p-tabs" aria-label="Industries"><a href="#two-wheelers" data-for="two-wheelers"><b>01</b>Two Wheelers</a><a href="#automotive" data-for="automotive"><b>02</b>Automotive Vehicles</a><a href="#heavy-duty" data-for="heavy-duty"><b>03</b>Heavy Duty</a><a href="#agricultural" data-for="agricultural"><b>04</b>Agricultural Vehicles</a><a href="#construction" data-for="construction"><b>05</b>Construction Vehicles</a></nav>
+    <!-- THE RANGE: market tabs, filters and the product cards, all drawn by js/products.js -->
+    <section id="range" class="p-range">
+      <div class="a-wrap p-range-head">
+        <div>
+          <p class="eyebrow">The range</p>
+          <h2>Find the right product</h2>
+        </div>
+        <p>Start with your market, then narrow down by vehicle industry or product type. Every card carries its market tag, so you always know which catalogue you are looking at.</p>
+      </div>
 
-    <section id="two-wheelers" class="p-ind a-black">
-      <div class="p-photo p-photo-two-wheelers reveal">
-        <div class="p-photo-img" role="img" aria-label="Two Wheelers"></div>
-        <div class="a-wrap p-photo-copy">
-          <p class="eyebrow">01 &middot; Two Wheelers</p>
-          <h2>Sealed for every ride</h2>
-          <p>Motorcycles and scooters ask a lot of small seals: vibration, mud, water and heat. Ours keep fork oil in and road dirt out.</p>
-          <ul class="p-fits"><li style="--i:0"><a href="#fork-seal">Fork Seal <span aria-hidden="true">&darr;</span></a></li><li style="--i:1"><a href="#dust-seal">Dust Seal <span aria-hidden="true">&darr;</span></a></li></ul>
+      <div class="p-bar">
+        <nav class="p-tabs" id="market-tabs" aria-label="Market"></nav>
+        <button class="p-filter-btn" type="button" id="filter-open" aria-controls="filters" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+          Filters <b id="filter-count" hidden></b>
+        </button>
+      </div>
+
+      <div class="a-wrap p-shop side-closed">
+        <aside class="p-side" id="filters" aria-label="Filters">
+          <div class="p-side-head">
+            <h3>Filters</h3>
+            <button type="button" class="p-side-close" id="filter-close" aria-label="Close filters">&times;</button>
+          </div>
+          <label class="p-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input type="search" id="search" placeholder="Search products" autocomplete="off" aria-label="Search products" />
+          </label>
+          <fieldset class="p-facet">
+            <legend>Vehicle industry</legend>
+            <div id="facet-industry"></div>
+          </fieldset>
+          <fieldset class="p-facet">
+            <legend>Product type</legend>
+            <div id="facet-category"></div>
+          </fieldset>
+          <button type="button" class="p-reset" id="reset">Clear all filters</button>
+          <button type="button" class="btn p-side-done" id="filter-done">Show results</button>
+        </aside>
+
+        <div class="p-results">
+          <div class="p-status">
+            <p id="result-count" aria-live="polite"></p>
+            <div class="p-group" role="group" aria-label="Group products by">
+              <span>Group by</span>
+              <button type="button" data-group="market">Market</button>
+              <button type="button" data-group="industry">Industry</button>
+              <button type="button" data-group="category">Product type</button>
+            </div>
+          </div>
+          <div class="p-chips" id="active-chips"></div>
+          <div id="groups">
+            <noscript><p class="p-empty">Please turn on JavaScript to browse the product range, or <a href="/enquiry">send us an enquiry</a> with your part number.</p></noscript>
+          </div>
         </div>
       </div>
-      <div class="a-wrap p-grid p-grid-2">
-        <article id="fork-seal" class="p-card reveal" style="transition-delay:0s">
-          <!-- 3D MODEL SLOT: replace the <img> with the 3D viewer (data-model holds the file path) -->
-          <div class="p-3d" data-model="/models/fork-seal.glb"><img src="/assets/images/seal-angle.jpg" width="1200" height="1200" alt="Fork Seal" loading="lazy" /></div>
-          <div class="p-card-text">
-            <p class="p-for">Two Wheelers &middot; Front suspension fork</p>
-            <h3>Fork Seal</h3>
-            <p>Keeps fork oil sealed inside the front suspension for a smooth, leak-free ride.</p>
-            <a href="/enquiry?product=Fork%20Seal">Enquire about Fork Seal <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </article>
-        <article id="dust-seal" class="p-card reveal" style="transition-delay:0.15s">
-          <!-- 3D MODEL SLOT: replace the <img> with the 3D viewer (data-model holds the file path) -->
-          <div class="p-3d" data-model="/models/dust-seal.glb"><img src="/assets/images/seal-angle.jpg" width="1200" height="1200" alt="Dust Seal" loading="lazy" /></div>
-          <div class="p-card-text">
-            <p class="p-for">Two Wheelers &middot; Fork tube</p>
-            <h3>Dust Seal</h3>
-            <p>Wipes dust and mud off the fork tube before it can reach and wear the main seal.</p>
-            <a href="/enquiry?product=Dust%20Seal">Enquire about Dust Seal <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </article>
-      </div>
+
+      <p class="a-wrap p-note">Pictures are representative category visuals, not dimensionally certified part photographs: colours, shapes and quantities vary by part. Share your part number or dimensions and we will confirm the exact product.</p>
     </section>
 
-    <section id="automotive" class="p-ind a-black">
-      <div class="p-photo p-photo-automotive reveal">
-        <div class="p-photo-img" role="img" aria-label="Automotive Vehicles"></div>
-        <div class="a-wrap p-photo-copy">
-          <p class="eyebrow">02 &middot; Automotive Vehicles</p>
-          <h2>From engine to axle</h2>
-          <p>Cars and light vehicles need seals that stay tight through millions of revolutions.</p>
-          <ul class="p-fits"><li style="--i:0"><a href="#crankshaft-seal">Crankshaft Seal <span aria-hidden="true">&darr;</span></a></li><li style="--i:1"><a href="#pinion-seal">Pinion Seal <span aria-hidden="true">&darr;</span></a></li><li style="--i:2"><a href="#gearbox-seal">Gearbox Seal <span aria-hidden="true">&darr;</span></a></li></ul>
+    <!-- one product, opened from its card -->
+    <dialog class="p-dlg" id="product-dialog" aria-labelledby="dlg-title">
+      <div class="p-dlg-box">
+        <button class="p-dlg-close" type="button" aria-label="Close">&times;</button>
+        <figure class="p-dlg-img"><img id="dlg-img" src="" alt="" /><span class="p-mtag" id="dlg-mtag"></span></figure>
+        <div class="p-dlg-text">
+          <div class="p-dlg-meta" id="dlg-meta"></div>
+          <h2 id="dlg-title"></h2>
+          <p class="p-dlg-for" id="dlg-for"></p>
+          <p class="p-dlg-tagline" id="dlg-tagline"></p>
+          <div id="dlg-body"></div>
+          <a class="btn" id="dlg-enquire" href="/enquiry">Enquire</a>
+          <div class="p-dlg-nav">
+            <button type="button" id="dlg-prev"><span aria-hidden="true">&larr;</span> <span></span></button>
+            <button type="button" id="dlg-next"><span></span> <span aria-hidden="true">&rarr;</span></button>
+          </div>
         </div>
       </div>
-      <div class="a-wrap p-grid p-grid-3">
-        <article id="crankshaft-seal" class="p-card reveal" style="transition-delay:0s">
-          <!-- 3D MODEL SLOT: replace the <img> with the 3D viewer (data-model holds the file path) -->
-          <div class="p-3d" data-model="/models/crankshaft-seal.glb"><img src="/assets/images/seal-angle.jpg" width="1200" height="1200" alt="Crankshaft Seal" loading="lazy" /></div>
-          <div class="p-card-text">
-            <p class="p-for">Automotive Vehicles &middot; Engine</p>
-            <h3>Crankshaft Seal</h3>
-            <p>Seals the engine crankshaft against oil leakage at high speed and temperature.</p>
-            <a href="/enquiry?product=Crankshaft%20Seal">Enquire about Crankshaft Seal <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </article>
-        <article id="pinion-seal" class="p-card reveal" style="transition-delay:0.15s">
-          <!-- 3D MODEL SLOT: replace the <img> with the 3D viewer (data-model holds the file path) -->
-          <div class="p-3d" data-model="/models/pinion-seal.glb"><img src="/assets/images/seal-angle.jpg" width="1200" height="1200" alt="Pinion Seal" loading="lazy" /></div>
-          <div class="p-card-text">
-            <p class="p-for">Automotive Vehicles &middot; Differential</p>
-            <h3>Pinion Seal</h3>
-            <p>Holds differential oil in around the pinion shaft under heavy torque.</p>
-            <a href="/enquiry?product=Pinion%20Seal">Enquire about Pinion Seal <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </article>
-        <article id="gearbox-seal" class="p-card reveal" style="transition-delay:0.3s">
-          <!-- 3D MODEL SLOT: replace the <img> with the 3D viewer (data-model holds the file path) -->
-          <div class="p-3d" data-model="/models/gearbox-seal.glb"><img src="/assets/images/seal-angle.jpg" width="1200" height="1200" alt="Gearbox Seal" loading="lazy" /></div>
-          <div class="p-card-text">
-            <p class="p-for">Automotive Vehicles &middot; Transmission</p>
-            <h3>Gearbox Seal</h3>
-            <p>Keeps transmission oil where it belongs through every gear change.</p>
-            <a href="/enquiry?product=Gearbox%20Seal">Enquire about Gearbox Seal <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="heavy-duty" class="p-ind a-black">
-      <div class="p-photo p-photo-heavy-duty reveal">
-        <div class="p-photo-img" role="img" aria-label="Heavy Duty"></div>
-        <div class="a-wrap p-photo-copy">
-          <p class="eyebrow">03 &middot; Heavy Duty</p>
-          <h2>Built to carry the load</h2>
-          <p>Trucks and buses run long hours under heavy weight. Their seals face pressure, shock and dirt every day.</p>
-          <ul class="p-fits"><li style="--i:0"><a href="#hub-seal">Hub Seal <span aria-hidden="true">&darr;</span></a></li><li style="--i:1"><a href="#axle-wheel-seal">Axle / Wheel Seal <span aria-hidden="true">&darr;</span></a></li></ul>
-        </div>
-      </div>
-      <div class="a-wrap p-grid p-grid-2">
-        <article id="hub-seal" class="p-card reveal" style="transition-delay:0s">
-          <!-- 3D MODEL SLOT: replace the <img> with the 3D viewer (data-model holds the file path) -->
-          <div class="p-3d" data-model="/models/hub-seal.glb"><img src="/assets/images/seal-angle.jpg" width="1200" height="1200" alt="Hub Seal" loading="lazy" /></div>
-          <div class="p-card-text">
-            <p class="p-for">Heavy Duty &middot; Wheel hub</p>
-            <h3>Hub Seal</h3>
-            <p>Protects wheel hub bearings from water, dust and grease loss on heavy axles.</p>
-            <a href="/enquiry?product=Hub%20Seal">Enquire about Hub Seal <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </article>
-        <article id="axle-wheel-seal" class="p-card reveal" style="transition-delay:0.15s">
-          <!-- 3D MODEL SLOT: replace the <img> with the 3D viewer (data-model holds the file path) -->
-          <div class="p-3d" data-model="/models/axle-wheel-seal.glb"><img src="/assets/images/seal-angle.jpg" width="1200" height="1200" alt="Axle / Wheel Seal" loading="lazy" /></div>
-          <div class="p-card-text">
-            <p class="p-for">Heavy Duty &middot; Axle and wheel end</p>
-            <h3>Axle / Wheel Seal</h3>
-            <p>Seals the axle and wheel end to keep lubricant in and contamination out.</p>
-            <a href="/enquiry?product=Axle%20%2F%20Wheel%20Seal">Enquire about Axle / Wheel Seal <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="agricultural" class="p-ind a-black">
-      <div class="p-photo p-photo-agricultural reveal">
-        <div class="p-photo-img" role="img" aria-label="Agricultural Vehicles"></div>
-        <div class="a-wrap p-photo-copy">
-          <p class="eyebrow">04 &middot; Agricultural Vehicles</p>
-          <h2>At home in mud and dust</h2>
-          <p>Tractors and farm machines work in harsh fields with little downtime. Our seals are made for it.</p>
-          <ul class="p-fits"><li style="--i:0"><a href="#combi-seal">Combi Seal <span aria-hidden="true">&darr;</span></a></li><li style="--i:1"><a href="#cassette-seal">Cassette Seal <span aria-hidden="true">&darr;</span></a></li></ul>
-        </div>
-      </div>
-      <div class="a-wrap p-grid p-grid-2">
-        <article id="combi-seal" class="p-card reveal" style="transition-delay:0s">
-          <!-- 3D MODEL SLOT: replace the <img> with the 3D viewer (data-model holds the file path) -->
-          <div class="p-3d" data-model="/models/combi-seal.glb"><img src="/assets/images/seal-angle.jpg" width="1200" height="1200" alt="Combi Seal" loading="lazy" /></div>
-          <div class="p-card-text">
-            <p class="p-for">Agricultural Vehicles &middot; Axle hub</p>
-            <h3>Combi Seal</h3>
-            <p>A combined seal and dust cover in one unit, for dirty fields and harsh conditions.</p>
-            <a href="/enquiry?product=Combi%20Seal">Enquire about Combi Seal <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </article>
-        <article id="cassette-seal" class="p-card reveal" style="transition-delay:0.15s">
-          <!-- 3D MODEL SLOT: replace the <img> with the 3D viewer (data-model holds the file path) -->
-          <div class="p-3d" data-model="/models/cassette-seal.glb"><img src="/assets/images/seal-angle.jpg" width="1200" height="1200" alt="Cassette Seal" loading="lazy" /></div>
-          <div class="p-card-text">
-            <p class="p-for">Agricultural Vehicles &middot; Axle hub</p>
-            <h3>Cassette Seal</h3>
-            <p>A fully enclosed cassette design that resists mud, slurry and abrasive dust.</p>
-            <a href="/enquiry?product=Cassette%20Seal">Enquire about Cassette Seal <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="construction" class="p-ind a-black">
-      <div class="p-photo p-photo-construction reveal">
-        <div class="p-photo-img" role="img" aria-label="Construction Vehicles"></div>
-        <div class="a-wrap p-photo-copy">
-          <p class="eyebrow">05 &middot; Construction Vehicles</p>
-          <h2>Holding pressure all day</h2>
-          <p>Excavators, loaders and cranes run on hydraulics. Their seals must hold under constant, punishing movement.</p>
-          <ul class="p-fits"><li style="--i:0"><a href="#hydraulic-kit">Hydraulic Kit <span aria-hidden="true">&darr;</span></a></li></ul>
-        </div>
-      </div>
-      <div class="a-wrap p-grid p-grid-1">
-        <article id="hydraulic-kit" class="p-card reveal" style="transition-delay:0s">
-          <!-- 3D MODEL SLOT: replace the <img> with the 3D viewer (data-model holds the file path) -->
-          <div class="p-3d" data-model="/models/hydraulic-kit.glb"><img src="/assets/images/seal-angle.jpg" width="1200" height="1200" alt="Hydraulic Kit" loading="lazy" /></div>
-          <div class="p-card-text">
-            <p class="p-for">Construction Vehicles &middot; Hydraulic cylinders</p>
-            <h3>Hydraulic Kit</h3>
-            <p>A complete seal kit for hydraulic cylinders, so one set covers the full rebuild.</p>
-            <a href="/enquiry?product=Hydraulic%20Kit">Enquire about Hydraulic Kit <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
+    </dialog>
 
     <section class="a-red a-center">
       <div class="a-wrap reveal">
-        <h2>Looking for a particular size or type?</h2>
-        <p class="body">Share your drawing, shaft size and material, and we will help you find the right seal.</p>
+        <h2>Find the right product for your application</h2>
+        <p class="body">Share your part reference, dimensions or vehicle application, and we will help you find the product that matches your requirement.</p>
         <div class="a-actions p-center"><a class="btn btn-line" href="/enquiry">Send an enquiry</a></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <span>&copy; <span id="year"></span> <img class="wm" src="/assets/images/wordmark.png?v=2" width="1238" height="169" alt="Silver Seals" /> LLP. All rights reserved.</span>
-      <a href="/enquiry">Contact us</a>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/"><img src="/assets/images/logo-horizontal.png" width="1549" height="384" alt="Silver Seals, since 1967" loading="lazy" /></a>
+        <p>Oil seals, O-rings, gaskets and sealing solutions for automotive and industrial applications, since 1967. Make in India, for the world.</p>
+        <ul class="footer-certs" aria-label="Certifications">
+          <li>ISO 9001</li><li>ISO 14001</li><li>ISO 45001</li><li>ZED Bronze</li>
+        </ul>
+      </div>
+
+      <nav class="footer-col" aria-label="Company">
+        <p class="footer-title">Company</p>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/legacy">Our legacy</a></li>
+          <li><a href="/achievements">Achievements</a></li>
+          <li><a href="/products">Products</a></li>
+          <li><a href="/enquiry">Enquiry</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Products">
+        <p class="footer-title">Products</p>
+        <ul>
+          <li><a href="/products?type=oil-seals#range">Oil &amp; shaft seals</a></li>
+          <li><a href="/products?type=cassette-combi#range">Cassette &amp; combi seals</a></li>
+          <li><a href="/products?type=valve-stem-seals#range">Valve stem seals</a></li>
+          <li><a href="/products?type=gaskets#range">Gaskets</a></li>
+          <li><a href="/products?type=o-rings-hydraulics#range">O-rings &amp; hydraulic seals</a></li>
+          <li><a href="/products?type=components#range">Wheel-end components</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col footer-contact">
+        <p class="footer-title">Get in touch</p>
+        <address>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span><strong>Silver Muller Seals LLP</strong><br />413, EPIP, Phase-3, Sector 53,<br />Industrial Estate, Kundli, Sonipat,<br />Haryana - 131028, India</span>
+        </address>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+917496964506">+91 74969 64506</a><small>Customer care</small></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><a href="mailto:info@silverseals.com">info@silverseals.com</a></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z"/></svg><span><a href="https://www.google.com/maps/search/?api=1&amp;query=413+EPIP+Phase-3+Sector+53+Kundli+Sonipat+Haryana+131028" target="_blank" rel="noopener">Get directions</a></span></li>
+        </ul>
+        <a class="footer-cta" href="/enquiry">Send an enquiry <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <span>&copy; <span id="year">2026</span> Silver Muller Seals LLP. All rights reserved.</span>
+        <a href="#">Back to top <span aria-hidden="true">&uarr;</span></a>
+      </div>
     </div>
   </footer>
 
   <script type="module" src="/js/main.js"></script>
-  <script type="module" src="/js/products.js?v=12"></script>
+  <script type="module" src="/js/products.js?v=21"></script>
 </body>
 </html>

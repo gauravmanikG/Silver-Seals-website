@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pool } from './db.js';
 import enquiryRoutes from './routes/enquiries.js';
+import { startEnquiryMailRetry } from './enquiryMail.js';
 import { rateLimit } from './rateLimit.js';
 import { gzipStatic } from './compress.js';
 
@@ -121,6 +122,7 @@ const port = Number(process.env.PORT) || 3000;
 const host = process.env.HOST || undefined;
 const server = app.listen(port, host, () => {
   console.log(`Silver Seals website running at http://${host || 'localhost'}:${port}`);
+  startEnquiryMailRetry();
 });
 server.on('error', (err) => {
   console.error(`[server] could not start on port ${port}:`, err.message);

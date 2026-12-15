@@ -456,19 +456,83 @@ section.alt { background: var(--silver-light); }
 .timeline-item .year { font-weight: 700; color: var(--accent); }
 
 /* ---------- Footer ---------- */
+/* The same footer HTML is repeated in every page (kept as plain HTML so search engines can read the address). */
 .site-footer {
-  background: var(--ink);
-  color: var(--silver);
-  padding: 28px 0;
+  background: #151413;
+  color: #a9adb3;
+  border-top: 3px solid var(--color-primary);
   font-size: 0.92rem;
+  line-height: 1.7;
 }
-.site-footer .container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
+.site-footer a { color: #d9dce0; text-decoration: none; transition: color 0.2s; }
+.site-footer a:hover, .site-footer a:focus-visible { color: #fff; text-decoration: underline; text-decoration-color: var(--color-primary); text-underline-offset: 4px; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.2fr 1.6fr;
+  gap: 40px;
+  padding: 64px 0 48px;
 }
-.site-footer a { color: var(--silver); }
+.footer-logo { display: inline-block; line-height: 0; }
+.footer-logo img { height: 46px; width: auto; }
+.footer-brand p { margin: 18px 0 20px; max-width: 32ch; }
+.footer-certs { display: flex; flex-wrap: wrap; gap: 8px; }
+.footer-certs li {
+  padding: 3px 10px;
+  border: 1px solid #3a3d42;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #c9ccd1;
+}
+
+.footer-title {
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.footer-title::after { content: ""; display: block; width: 28px; height: 2px; margin-top: 10px; background: var(--color-primary); }
+.footer-col li + li { margin-top: 8px; }
+
+.footer-contact address,
+.footer-contact li { display: flex; gap: 12px; align-items: flex-start; font-style: normal; }
+.footer-contact address { margin-bottom: 14px; }
+.footer-contact strong { color: #fff; font-weight: 600; }
+.footer-contact small { display: block; font-size: 0.78rem; color: #7f848b; }
+.footer-contact svg {
+  flex: none; width: 18px; height: 18px; margin-top: 4px;
+  fill: none; stroke: var(--color-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.site-footer .footer-cta {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.site-footer .footer-cta:hover, .site-footer .footer-cta:focus-visible { background: var(--color-primary-dark); text-decoration: none; }
+
+.footer-bottom { border-top: 1px solid #2a2c30; padding: 18px 0; font-size: 0.84rem; color: #7f848b; }
+.footer-bottom .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.footer-bottom a { color: #a9adb3; }
+
+@media (max-width: 960px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px 28px; padding: 52px 0 40px; }
+}
+@media (max-width: 560px) {
+  /* brand and contact full width; the two link lists side by side */
+  .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px 20px; }
+  .footer-brand, .footer-contact { grid-column: 1 / -1; }
+  .footer-bottom .container { flex-direction: column; }
+}
 
 /* ---------- 404 ---------- */
 .center-page { text-align: center; padding: 120px 0; }
@@ -506,6 +570,10 @@ section.alt { background: var(--silver-light); }
    Sits on the baseline and reaches the height of a capital letter. */
 html body img.wm { display: inline-block; width: auto; max-width: none; height: 0.76em; vertical-align: baseline; margin: 0 0.04em; box-shadow: none; border-radius: 0; }
 
+/* registered mark after the wordmark; the wrapper keeps the two on one line */
+.wm-mark { white-space: nowrap; }
+.wm-r { font-size: max(0.42em, 9px); line-height: 0; vertical-align: 0.4em; margin-left: 0.04em; font-weight: 400; color: #a8aaad; }
+
 /* Banner end card (second video): "Silver Seals" in the logo lettering instead of plain text */
 .banner-slide { position: relative; }
 .banner-end {
@@ -513,6 +581,7 @@ html body img.wm { display: inline-block; width: auto; max-width: none; height: 
   gap: 0.9rem; text-align: center; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.9s ease;
 }
 .banner-end.show { opacity: 1; }
-.banner-end span { font-size: clamp(0.6rem, 1.2vw, 0.85rem); letter-spacing: 0.3em; text-transform: uppercase; color: #b9b6b0; }
+.banner-end > span:not(.wm-mark) { font-size: clamp(0.6rem, 1.2vw, 0.85rem); letter-spacing: 0.3em; text-transform: uppercase; color: #b9b6b0; }
 .banner-end em { font-family: Georgia, "Times New Roman", serif; font-size: clamp(0.9rem, 1.8vw, 1.3rem); color: #e8e4dc; }
 html body .banner-end img.wm { height: clamp(2rem, 6vw, 4.2rem); }
+.banner-end .wm-mark { font-size: clamp(2.6rem, 7.9vw, 5.5rem); line-height: 1; }

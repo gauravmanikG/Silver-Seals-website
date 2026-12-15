@@ -1,23 +1,11 @@
 const form = document.getElementById('enquiry-form');
 const statusEl = document.getElementById('form-status');
-const productSelect = document.getElementById('product_interest');
+const productField = document.getElementById('product_interest');
 const submitBtn = form.querySelector('button[type="submit"]');
 
-// Fill the "Product of interest" dropdown from the same list used on the products page
-fetch('/data/products.json')
-  .then((res) => res.json())
-  .then((products) => {
-    products.forEach((p) => {
-      const option = document.createElement('option');
-      option.value = p.name;
-      option.textContent = p.name;
-      productSelect.appendChild(option);
-    });
-    // arriving from a "Enquire about ..." link on the products page: preselect that seal
-    const wanted = new URLSearchParams(location.search).get('product');
-    if (products.some((p) => p.name === wanted)) productSelect.value = wanted;
-  })
-  .catch(() => { /* the form still works without the list */ });
+// Arriving from an "Enquire" button on the products page (e.g. ?product=European · Oil Seals – HCV):
+// send that product along with the enquiry in a hidden field.
+productField.value = (new URLSearchParams(location.search).get('product') || '').slice(0, 160);
 
 function setStatus(message, type) {
   statusEl.textContent = message;

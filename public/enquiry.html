@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Enquiry | Silver Seals LLP</title>
-  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/style.css?v=3" />
   <link rel="stylesheet" href="/css/enquiry.css?v=1" />
 </head>
 <body>
@@ -67,11 +67,11 @@
             <input id="company" name="company" type="text" maxlength="160" />
           </div>
           <div class="field full">
-            <label for="product_interest">Product of interest</label>
-            <select id="product_interest" name="product_interest">
-              <option value="">Select a product (optional)</option>
-            </select>
+            <label for="oem_number">OEM number</label>
+            <input id="oem_number" name="oem_number" type="text" maxlength="100" autocomplete="off" placeholder="The OEM part number of the seal you need, if you have it" />
           </div>
+          <!-- filled from an "Enquire" button on the products page, so we know which product the enquiry is about -->
+          <input type="hidden" id="product_interest" name="product_interest" />
           <div class="field full">
             <label for="message">Message *</label>
             <textarea id="message" name="message" maxlength="3000" required></textarea>
@@ -90,12 +90,63 @@
   </section>
 
   <footer class="site-footer">
-    <div class="container">
-      <span>&copy; <span id="year"></span> <img class="wm" src="/assets/images/wordmark.png?v=2" width="1238" height="169" alt="Silver Seals" /> LLP. All rights reserved.</span>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/"><img src="/assets/images/logo-horizontal.png" width="1549" height="384" alt="Silver Seals, since 1967" loading="lazy" /></a>
+        <p>Oil seals, O-rings, gaskets and sealing solutions for automotive and industrial applications, since 1967. Make in India, for the world.</p>
+        <ul class="footer-certs" aria-label="Certifications">
+          <li>ISO 9001</li><li>ISO 14001</li><li>ISO 45001</li><li>ZED Bronze</li>
+        </ul>
+      </div>
+
+      <nav class="footer-col" aria-label="Company">
+        <p class="footer-title">Company</p>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/legacy">Our legacy</a></li>
+          <li><a href="/achievements">Achievements</a></li>
+          <li><a href="/products">Products</a></li>
+          <li><a href="/enquiry">Enquiry</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Products">
+        <p class="footer-title">Products</p>
+        <ul>
+          <li><a href="/products?type=oil-seals#range">Oil &amp; shaft seals</a></li>
+          <li><a href="/products?type=cassette-combi#range">Cassette &amp; combi seals</a></li>
+          <li><a href="/products?type=valve-stem-seals#range">Valve stem seals</a></li>
+          <li><a href="/products?type=gaskets#range">Gaskets</a></li>
+          <li><a href="/products?type=o-rings-hydraulics#range">O-rings &amp; hydraulic seals</a></li>
+          <li><a href="/products?type=components#range">Wheel-end components</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col footer-contact">
+        <p class="footer-title">Get in touch</p>
+        <address>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span><strong>Silver Muller Seals LLP</strong><br />413, EPIP, Phase-3, Sector 53,<br />Industrial Estate, Kundli, Sonipat,<br />Haryana - 131028, India</span>
+        </address>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+917496964506">+91 74969 64506</a><small>Customer care</small></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><a href="mailto:info@silverseals.com">info@silverseals.com</a></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z"/></svg><span><a href="https://www.google.com/maps/search/?api=1&amp;query=413+EPIP+Phase-3+Sector+53+Kundli+Sonipat+Haryana+131028" target="_blank" rel="noopener">Get directions</a></span></li>
+        </ul>
+        <a class="footer-cta" href="/enquiry">Send an enquiry <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <span>&copy; <span id="year">2026</span> Silver Muller Seals LLP. All rights reserved.</span>
+        <a href="#">Back to top <span aria-hidden="true">&uarr;</span></a>
+      </div>
     </div>
   </footer>
 
   <script type="module" src="/js/main.js"></script>
-  <script type="module" src="/js/enquiry.js?v=2"></script>
+  <script type="module" src="/js/enquiry.js?v=4"></script>
 </body>
 </html>

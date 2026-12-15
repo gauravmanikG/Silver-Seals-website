@@ -16,7 +16,7 @@ A simple, fast website built with:
 | Home + banner | `public/index.html` | Two banner videos play one after another; swipe to switch |
 | About | `public/about.html` | Placeholder text to edit |
 | Achievements | `public/achievements.html` | ACMA awards and certificates; images in `public/assets/images/achievements/` |
-| Products (3D) | `public/products.html` | Drag to rotate 360°, scroll to zoom, auto-rotate |
+| Products | `public/products.html` | Domestic, European, Latin American and North American ranges; filter by market, industry and product type |
 | 3D Gallery | `public/gallery.html` | Walk into a hall and open any door |
 | Enquiry | `public/enquiry.html` | Saved to PostgreSQL table `enquiries` |
 
@@ -38,10 +38,10 @@ website/
 │   │   gallery.html, enquiry.html, 404.html
 │   ├── css/style.css
 │   ├── js/main.js        # nav, banner
-│   ├── js/products.js    # 3D product viewer
+│   ├── js/products.js    # products page: markets, filters, cards, product dialog
 │   ├── js/gallery.js     # 3D gallery room
 │   ├── js/enquiry.js     # enquiry form
-│   ├── data/products.json   # product list (name, description, model path, specs)
+│   ├── data/catalogue.json  # THE product range: markets, industries, product types, products
 │   ├── data/exhibits.json   # gallery rooms (title, text, optional model)
 │   ├── models/           # <-- put your .glb 3D files here
 │   └── assets/banner/    # <-- put your 2 banner animations here
@@ -102,31 +102,49 @@ If your animations are a different format (Lottie JSON, GIF, or an HTML/JS anima
 
 ---
 
-## 3. Adding 3D oil seal models (Products page)
+## 3. Editing the product range (Products page)
 
-1. Convert your 3D model to **GLB** (binary glTF). In Blender: *File → Export → glTF 2.0 (.glb)*. Most CAD formats (STEP, IGES, SolidWorks) can be exported to OBJ or FBX first, then to GLB.
-2. Keep the file small: under about 10 MB is ideal. Decimate or simplify very dense meshes.
-3. Copy the file into `public/models/`, for example `public/models/oil-seal-tc.glb`.
-4. Add or edit the entry in `public/data/products.json`:
+Everything on the Products page comes from **`public/data/catalogue.json`**. The enquiry form's
+"Product of interest" list is built from the same file, grouped by market.
+
+The file has four lists:
+
+| List | What it is |
+|------|-----------|
+| `markets` | Domestic, European, Latin American, North American. The main split of the range: each has a card, a tab and its own colour. |
+| `industries` | Vehicle industries for the "Vehicle industry" filter (two-wheelers, HCV, ...). |
+| `categories` | Product types for the "Product type" filter (oil & shaft seals, gaskets, ...). |
+| `products` | One entry per product category. |
+
+To add a product, add an entry to `products`:
 
 ```json
 {
-  "id": "oil-seal-tc",
-  "name": "TC Oil Seal",
-  "description": "Double-lip rubber oil seal with metal case.",
-  "model": "/models/oil-seal-tc.glb",
-  "specs": {
-    "Shaft diameter": "20 - 200 mm",
-    "Material": "NBR / FKM",
-    "Temperature range": "-40 to 120 °C"
-  }
+  "id": "eu-oil-seals-hcv",
+  "market": "european",
+  "industry": "hcv",
+  "category": "oil-seals",
+  "name": "Oil Seals",
+  "qualifier": "Heavy commercial vehicles",
+  "label": "Oil Seals – HCV",
+  "tagline": "Lubricant retention for the demands of commercial transport.",
+  "uses": "...",
+  "significance": "...",
+  "why": "...",
+  "image": "/assets/images/products/international/eu-oil-seals-hcv.webp"
 }
 ```
 
-5. Refresh the Products page. The viewer:
-   - Rotates the model automatically (toggle "Auto-rotate" off to stop).
-   - Lets the user drag to rotate it 360° in any direction.
-   - Lets the user scroll to zoom.
+- `market`, `industry` and `category` must match an `id` in the lists above.
+- `id` must be unique: it is also the link to the product (`/products#eu-oil-seals-hcv`).
+- `label` is the name sent with an enquiry, after the market (e.g. "European · Oil Seals – HCV").
+- `tagline` is optional; without it the card shows the start of `uses`.
+- Pictures: square WebP, about 900 × 900 px, dark background. Domestic pictures live in
+  `assets/images/products/families/`, international ones in `assets/images/products/international/`.
+  Full-size originals are kept in `image-originals/products/`.
+- Market colours are set at the top of `public/css/products.css`.
+
+Filtered views can be linked to, for example `/products?market=european&industry=hcv&type=gaskets`.
 
 ---
 
@@ -151,7 +169,8 @@ Form submissions go to `POST /api/enquiries` and are stored in the `enquiries` t
 | email | VARCHAR(255) | Required, validated |
 | phone | VARCHAR(30) | Optional |
 | company | VARCHAR(160) | Optional |
-| product_interest | VARCHAR(160) | Optional, chosen from product list |
+| oem_number | VARCHAR(100) | Optional, the OEM part number typed by the visitor |
+| product_interest | VARCHAR(160) | Set automatically when the visitor came from a product's "Enquire" button |
 | message | TEXT | Required |
 | ip_address | INET | Stored for spam control |
 | user_agent | VARCHAR(500) | Browser info |
@@ -159,7 +178,7 @@ Form submissions go to `POST /api/enquiries` and are stored in the `enquiries` t
 
 View the latest enquiries in psql:
 ```sql
-SELECT id, name, email, product_interest, created_at
+SELECT id, name, email, oem_number, product_interest, created_at
 FROM enquiries
 ORDER BY created_at DESC
 LIMIT 20;
