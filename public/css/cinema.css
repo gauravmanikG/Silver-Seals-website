@@ -22,8 +22,10 @@
 .cine-copy .eyebrow { margin: 0 0 12px; }
 .cine-line { margin: 0 0 22px; font-size: clamp(1.9rem, 4.2vw, 3.6rem); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; text-shadow: 0 4px 24px rgba(0,0,0,.6); }
 .cine-line span { display: block; }
+/* two right-aligned rows: four tags, then three. Each tag hugs its own text. */
+.cine-tags { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .cine-copy ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.cine-copy li { padding: 7px 16px; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; background: rgba(0,0,0,.35); font-size: .8rem; }
+.cine-copy li { padding: 5px 13px; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; background: rgba(0,0,0,.35); font-size: .76rem; line-height: 1.3; white-space: nowrap; }
 
 /* opening shot: two black shutters part, the picture comes out of the dark, then the words arrive */
 .cine-bar { position: absolute; z-index: 1; left: 0; right: 0; height: 51%; background: #010101; pointer-events: none; display: none; }
@@ -50,6 +52,7 @@
   .a-cinema { height: 74vh; min-height: 460px; }
   .about-page .a-cinema .cine-cam img { object-position: 24% 70%; }
   .about-page .cine-copy { left: 22px; right: 22px; top: 9%; bottom: auto; max-width: none; text-align: left; } /* words in the sky, truck below */
+  .cine-tags { align-items: flex-start; }
   .cine-copy ul { justify-content: flex-start; }
   .cine-shade { background: linear-gradient(180deg, #010101 0%, rgba(1,1,1,.72) 30%, transparent 55%, transparent 84%, #010101 100%); }
 }

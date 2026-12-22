@@ -1,34 +1,83 @@
 /* Achievements page only. Loaded after about.css, which supplies the shared look. */
 
-/* ---------- Hero: type only, on a plain background ---------- */
-.achievements-page .a-hero { justify-content: center; background: var(--photo-black); }
-.achievements-page .a-hero .a-lede { margin: 0 auto 40px; max-width: 54ch; }
-.achievements-page .a-actions { justify-content: center; }
+/* ---------- Hero: a pressure gauge. The needle sweeps the scale and each certificate and award lights up as it passes ---------- */
+.achievements-page .a-hero.l-hero {
+  position: relative;
+  overflow: hidden;
+  justify-content: flex-start;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 40px) 0 64px;
+  background: #f6f2ec;
+  color: var(--color-text);
+}
+/* solid dark bar over the hero and the dark sections; the page keeps its own see-through bar over light sections */
+.achievements-page .site-header:not(.on-light), .achievements-page .site-header.solid:not(.on-light) { background: var(--color-steel); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.l-hero-media {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  background:
+    radial-gradient(55% 65% at 76% 50%, rgba(201, 151, 43, .14), transparent 70%),
+    linear-gradient(rgba(32, 30, 29, .045) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(32, 30, 29, .045) 1px, transparent 1px) 0 0 / 56px 56px,
+    #f6f2ec;
+}
+.achievements-page main .l-hero-media .l-map { position: absolute; right: 0; bottom: 0; width: 100%; height: calc(100% - var(--header-h)); }
+.l-hero-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(246, 242, 236, .96) 0%, rgba(246, 242, 236, .8) 30%, rgba(246, 242, 236, 0) 55%); }
+.l-map a { cursor: pointer; }
+
+.g-bezel { fill: none; stroke: rgba(32, 30, 29, .22); stroke-width: 1; }
+.g-face { fill: #fff; stroke: rgba(32, 30, 29, .16); stroke-width: 1; filter: drop-shadow(0 10px 28px rgba(32, 30, 29, .14)); }
+.g-track { fill: none; stroke: rgba(32, 30, 29, .09); stroke-width: 16; }
+.g-zone { fill: none; stroke: var(--color-accent); stroke-width: 16; opacity: 0; animation: g-fade .8s 1.4s ease forwards; }
+@keyframes g-fade { to { opacity: 1; } }
+.g-tick { stroke: rgba(32, 30, 29, .4); stroke-width: 1.5; }
+.g-center { font: 700 24px/1 system-ui, "Segoe UI", Arial, sans-serif; letter-spacing: .24em; fill: var(--color-text); }
+.g-center-sub { font: 500 10.5px/1 system-ui, "Segoe UI", Arial, sans-serif; letter-spacing: .14em; fill: var(--color-text-muted); }
+
+/* the needle sweeps from empty to the zone, with a small overshoot before it settles */
+.g-needle { transform-origin: 420px 350px; animation: g-sweep 2.4s .3s ease-in-out both; }
+@keyframes g-sweep {
+  0% { transform: rotate(-135deg); }
+  82% { transform: rotate(114deg); }
+  100% { transform: rotate(108deg); }
+}
+.g-needle-shape { fill: var(--color-text); }
+.g-hub { fill: var(--color-text); }
+
+/* each mark is dimmed until the needle reaches it (delay set inline with --t), then lights up */
+.g-mark { cursor: pointer; opacity: .28; animation: g-light .45s ease forwards; animation-delay: var(--t, 0s); }
+@keyframes g-light { to { opacity: 1; } }
+.g-leader { stroke: rgba(32, 30, 29, .3); stroke-width: 1; }
+.g-dot { fill: #fff; stroke: var(--color-text-muted); stroke-width: 1.5; animation: g-dot-on .45s ease forwards; animation-delay: var(--t, 0s); }
+@keyframes g-dot-on { to { fill: var(--color-accent); stroke: var(--color-accent); } }
+.g-name { font: 600 13.5px/1 system-ui, "Segoe UI", Arial, sans-serif; fill: var(--color-text); }
+.g-sub { font: 400 11.5px/1 system-ui, "Segoe UI", Arial, sans-serif; fill: var(--color-text-muted); }
+.g-mark:hover .g-name, .g-mark:focus-visible .g-name { fill: var(--color-primary); }
+.g-mark:hover .g-dot, .g-mark:focus-visible .g-dot { stroke: var(--color-primary); }
+.g-legend { font: 500 10px/1 system-ui, "Segoe UI", Arial, sans-serif; fill: var(--color-text-muted); letter-spacing: .14em; }
+
+.achievements-page .l-hero-copy { position: relative; z-index: 1; }
+.achievements-page .l-hero .eyebrow { letter-spacing: .38em; font-size: .8rem; color: var(--color-primary); }
+.achievements-page .l-hero h1 { max-width: 11ch; margin: 0 0 22px; font-size: clamp(2.6rem, 5.4vw, 4.8rem); line-height: 1.04; letter-spacing: -0.035em; color: var(--color-text); }
+.achievements-page .l-hero .a-lede { max-width: 42ch; margin: 0 0 32px; opacity: 1; color: #3a3733; }
+.achievements-page .a-actions { justify-content: flex-start; }
+.achievements-page .l-hero .btn-line { color: var(--color-text); border-color: var(--color-text); }
+.achievements-page .l-hero .btn-line:hover { color: #fff; background: var(--color-text); }
 .achievements-page .a-lede.rise { animation-delay: 0.2s; }
 .achievements-page .a-actions.rise { animation-delay: 0.5s; }
-
-.pillars {
-  list-style: none;
-  padding: 0;
-  margin: 0 auto 40px;
-  max-width: 820px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-block: 1px solid var(--color-steel-soft);
+@media (max-width: 760px) {
+  .achievements-page main .l-hero-media .l-map { opacity: .4; }
+  .l-hero-media::after { background: linear-gradient(rgba(246, 242, 236, .9), rgba(246, 242, 236, .7)); }
 }
-.pillars li { padding: 22px 6px 18px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-on-dark); }
-.pillars li + li { border-left: 1px solid var(--color-steel-soft); }
-.pillars svg { display: block; width: 44px; height: 44px; margin: 0 auto 12px; fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-/* the icons draw themselves, one after another */
-.pillars svg * { stroke-dasharray: 1; animation: draw 1.4s ease both; }
-.pillars li:nth-child(1), .pillars li:nth-child(1) svg * { animation-delay: 0.4s; }
-.pillars li:nth-child(2), .pillars li:nth-child(2) svg * { animation-delay: 0.6s; }
-.pillars li:nth-child(3), .pillars li:nth-child(3) svg * { animation-delay: 0.8s; }
-.pillars li:nth-child(4), .pillars li:nth-child(4) svg * { animation-delay: 1s; }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .g-needle { animation: none; transform: rotate(108deg); }
+  .g-zone, .g-mark { animation: none; opacity: 1; }
+  .g-dot { animation: none; fill: var(--color-accent); stroke: var(--color-accent); }
+}
 
 /* ---------- Awards ---------- */
-.trophies { display: grid; grid-template-columns: repeat(2, minmax(0, 290px)); justify-content: center; gap: 72px; margin-top: 44px; }
+.trophies { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 290px)); justify-content: center; gap: 72px; margin-top: 44px; }
 .trophy { text-align: center; }
 /* a quiet museum display: each trophy comes up out of the dark and a fine gold line is drawn beneath it */
 .stand {
@@ -190,3 +239,5 @@ html.js .cert.reveal.is-visible { transform: none; transition: opacity 0.8s ease
 @media (max-width: 960px) { .merits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 18px; margin-top: 64px; padding-top: 48px; } }
 @media (max-width: 600px) { .merits { grid-template-columns: minmax(0, 300px); justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .merit-frame, .merit-frame::after { transition: none; } }
+
+.trophy { position: relative; z-index: 1; }

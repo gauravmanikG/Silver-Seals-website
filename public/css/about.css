@@ -333,3 +333,8 @@ html.js figure.reveal.is-visible img { clip-path: inset(0 0 0 0); }
 
 /* only the symbol at the left of the logo picture */
 .about-page .export-origin img.ss-mark { height: 38px; width: calc(38px * 232 / 384); object-fit: cover; object-position: left center; }
+
+/* an upright picture, mounted on white like the Legacy page: kept whole, with a gentle zoom on hover */
+.a-photo.a-photo-tall { width: min(440px, 100%); margin-inline: auto; padding: 14px; background: var(--color-surface); box-shadow: 0 18px 44px rgba(32, 30, 29, 0.14); }
+.a-photo-tall img { width: 100%; height: auto; transition: transform 0.8s ease; }
+.a-photo.a-photo-tall:hover img { transform: scale(1.03); }

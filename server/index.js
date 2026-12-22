@@ -7,6 +7,7 @@ import enquiryRoutes from './routes/enquiries.js';
 import { startEnquiryMailRetry } from './enquiryMail.js';
 import { rateLimit } from './rateLimit.js';
 import { gzipStatic } from './compress.js';
+import portal from './portal.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(__dirname, '..', 'public');
@@ -51,6 +52,16 @@ if (!SHOW_GALLERY) {
 // The Heritage page is now called Legacy; old addresses still work
 app.get(['/heritage', '/heritage.html'], (req, res) => res.redirect(301, '/legacy'));
 
+// Addresses from the previous (Wix) website that search engines still list: send them to the matching new page
+const OLD_ADDRESSES = {
+  '/about': ['/aboutus', '/about-us', '/ceo-message', '/know-more'],
+  '/enquiry': ['/contact-us', '/request-catalogue'],
+  '/products': ['/sealrings', '/o-rings', '/category/:name', '/product-page/:name'],
+};
+for (const [page, old] of Object.entries(OLD_ADDRESSES)) {
+  app.get(old, (req, res) => res.redirect(301, page));
+}
+
 // ---------- API ----------
 app.use('/api', rateLimit({ windowMs: 60_000, max: 60, message: 'Too many requests. Please wait a minute and try again.' }));
 app.use(express.json({ limit: '100kb' }));
@@ -76,6 +87,9 @@ app.use('/api/enquiries', rateLimit({
   max: 5,
   message: 'You have sent several enquiries in a short time. Please wait a few minutes and try again.',
 }), enquiryRoutes);
+
+// Customer login and OEM number search (server/portal.js)
+app.use(portal);
 
 // Unknown API routes return JSON
 app.use('/api', (req, res) => res.status(404).json({ ok: false, error: 'Not found' }));

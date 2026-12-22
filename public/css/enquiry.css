@@ -11,3 +11,84 @@
 .enq-steps p { margin: 0; font-size: .92rem; line-height: 1.65; color: var(--color-text-muted); }
 @media (max-width: 960px) { .enq-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .enq-steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Header banner: an oil seal drawn like an engineering drawing, on paper-grid ---------- */
+.enq-hero {
+  padding: 24px 0 20px;
+  color: var(--color-text);
+  background:
+    radial-gradient(50% 80% at 78% 50%, rgba(201, 151, 43, .12), transparent 70%),
+    linear-gradient(rgba(32, 30, 29, .045) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(32, 30, 29, .045) 1px, transparent 1px) 0 0 / 56px 56px,
+    #f6f2ec;
+  border-bottom: 1px solid var(--color-border);
+}
+.enq-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; align-items: center; }
+.enq-hero .enq-eyebrow { letter-spacing: .38em; color: var(--color-primary); }
+.enq-hero h1 { margin: 0 0 14px; font-size: clamp(2.2rem, 4.6vw, 3.4rem); letter-spacing: -0.03em; line-height: 1.05; }
+.enq-hero-copy p:last-child { margin: 0; max-width: 30rem; font-size: 1.1rem; line-height: 1.65; color: var(--color-text-muted); }
+.enq-hero-art { margin: 0; }
+.enq-draw { display: block; width: 100%; max-width: 440px; margin-left: auto; height: auto; color: var(--color-primary); }
+.dr-line { fill: none; stroke: #4a4743; stroke-width: 1.3; }
+.dr-bold { stroke-width: 2; stroke: var(--color-text); }
+.dr-dash { stroke-dasharray: 5 5; stroke-width: 1; }
+.dr-fill { fill: rgba(255, 255, 255, .6); }
+.dr-hatch { stroke: rgba(74, 71, 67, .45); stroke-width: 1; }
+.dr-centre { stroke: rgba(143, 29, 36, .35); stroke-width: 1; stroke-dasharray: 14 4 2 4; fill: none; }
+.dr-ext { stroke: rgba(74, 71, 67, .5); stroke-width: 1; fill: none; }
+.dr-dim path { stroke: var(--color-primary); stroke-width: 1.4; fill: none; }
+.dr-tag-bg { fill: #f6f2ec; }
+.dr-tag { font: 700 17px/1 Georgia, "Times New Roman", serif; font-style: italic; fill: var(--color-primary); }
+.dr-mark circle { fill: var(--color-primary); }
+.dr-mark text { font: 700 10.5px/1 system-ui, "Segoe UI", Arial, sans-serif; fill: #fff; }
+.dr-cap { font: 600 10px/1 system-ui, "Segoe UI", Arial, sans-serif; letter-spacing: .22em; fill: var(--color-text-muted); }
+/* the drawing is traced once, quietly */
+.dr-body .dr-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dr-trace 1.8s .2s ease forwards; }
+.dr-body .dr-dash { stroke-dasharray: 5 5; stroke-dashoffset: 0; animation: none; }
+.dr-body .dr-fill { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+@keyframes dr-trace { to { stroke-dashoffset: 0; } }
+.dr-dim, .dr-tag, .dr-tag-bg, .dr-mark { opacity: 0; animation: dr-in .8s 1.4s ease forwards; }
+@keyframes dr-in { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dr-body .dr-line { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; } .dr-body .dr-dash { stroke-dasharray: 5 5; } .dr-dim, .dr-tag, .dr-tag-bg, .dr-mark { opacity: 1; animation: none; } }
+
+/* ---------- Page layout ---------- */
+.enq-guide { padding-top: 64px; }
+.enq-guide h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+
+.enq-main { padding-top: 48px; }
+.enq-layout { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px; align-items: start; }
+.enq-info { padding: 28px 26px; border-radius: 10px; background: var(--color-surface); border: 1px solid var(--color-border); }
+.enq-info .enq-eyebrow { color: var(--color-text-muted); }
+.enq-info h2 { margin: 0 0 22px; font-size: 1.3rem; line-height: 1.3; }
+.enq-info ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+.enq-info li { display: flex; gap: 12px; align-items: flex-start; line-height: 1.5; font-size: .95rem; }
+.enq-info li svg { flex: none; width: 22px; height: 22px; margin-top: 2px; fill: none; stroke: var(--color-text-muted); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.enq-info li small { display: block; margin-top: 2px; font-size: .78rem; color: var(--color-text-muted); }
+.enq-info a { color: var(--color-text); text-decoration: none; font-weight: 600; }
+.enq-info a:hover { color: var(--color-primary); }
+.enq-note { margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--color-border); font-size: .9rem; line-height: 1.65; color: var(--color-text-muted); }
+
+.enq-layout .form-card { max-width: none; margin: 0; padding: 32px; border-radius: 10px; }
+.form-title { margin: 0; font-size: 1.4rem; }
+.form-sub { margin: 4px 0 22px; font-size: .9rem; color: var(--color-text-muted); }
+.enq-layout .field label { font-size: .85rem; }
+.form-actions { margin-top: 22px; }
+
+@media (max-width: 900px) {
+  .enq-layout { grid-template-columns: minmax(0, 1fr); }
+  .enq-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .enq-draw { margin: 0 auto; max-width: 380px; }
+}
+@media (max-width: 560px) { .enq-info, .enq-layout .form-card { padding: 22px 18px; } }
+
+/* ---------- 3D seal (js/enquiry-seal.js). The drawing above is the fallback. ---------- */
+.enq-hero-art.has-3d .enq-draw { display: none; }
+.seal3d { position: relative; width: 100%; max-width: 480px; margin-left: auto; aspect-ratio: 4 / 3; cursor: grab; touch-action: pan-y; user-select: none; }
+.seal3d:active { cursor: grabbing; }
+.seal3d canvas { display: block; width: 100%; height: 100%; }
+.seal3d-tag { position: absolute; left: 0; top: 0; padding: 5px 11px; border-radius: 99px; background: #fff; border: 1px solid rgba(32, 30, 29, .12); box-shadow: 0 6px 16px rgba(32, 30, 29, .14); font-size: .74rem; font-weight: 600; white-space: nowrap; color: var(--color-text); pointer-events: none; opacity: 0; }
+.seal3d-tag b { font: italic 700 .95rem/1 Georgia, "Times New Roman", serif; color: var(--color-primary); margin-right: 3px; }
+.seal3d-tag.is-on { background: var(--color-primary); color: #fff; }
+.seal3d-tag.is-on b { color: #fff; }
+@media (max-width: 960px) { .seal3d { margin: 0 auto; max-width: 420px; } }
+@media (max-width: 480px) { .seal3d-tag { font-size: .66rem; padding: 3px 7px; } }

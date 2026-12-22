@@ -572,7 +572,9 @@ html body img.wm { display: inline-block; width: auto; max-width: none; height: 
 
 /* registered mark after the wordmark; the wrapper keeps the two on one line */
 .wm-mark { white-space: nowrap; }
-.wm-r { font-size: max(0.42em, 9px); line-height: 0; vertical-align: 0.4em; margin-left: 0.04em; font-weight: 400; color: #a8aaad; }
+/* Sits just after the last "s", its top a little above the "l". The size and offsets are measured
+   from the logo artwork; 0.768em is how far above the baseline the top of the circle reaches. */
+.wm-r { --d: max(0.19em, 9px); display: inline-block; position: relative; top: calc(var(--d) - 0.768em); width: var(--d); height: var(--d); margin-left: 0.02em; vertical-align: baseline; overflow: hidden; text-indent: -20em; white-space: nowrap; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17.5' fill='none' stroke='%23929497' stroke-width='4'/%3E%3Cpath d='M14 30V10h8a5.5 5.5 0 0 1 0 11h-8M22 21l6 9' fill='none' stroke='%23929497' stroke-width='4.2'/%3E%3C/svg%3E") center / contain no-repeat; }
 
 /* Banner end card (second video): "Silver Seals" in the logo lettering instead of plain text */
 .banner-slide { position: relative; }

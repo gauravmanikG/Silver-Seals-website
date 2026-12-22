@@ -30,3 +30,4 @@ function matchHeaderToBackground() {
 window.addEventListener('scroll', matchHeaderToBackground, { passive: true });
 window.addEventListener('resize', matchHeaderToBackground);
 matchHeaderToBackground();
+

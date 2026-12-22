@@ -1,5 +1,5 @@
 // Products page. Everything in the range is drawn from /data/catalogue.json:
-//   markets    -> the four market cards and the market tabs (the main split of the range)
+//   markets    -> the market cards and the market tabs (the main split of the range)
 //   industries -> the "Vehicle industry" filter
 //   categories -> the "Product type" filter
 //   products   -> the cards; each product names its market, industry and category by id
@@ -21,9 +21,26 @@ const market = (id) => data.markets.find((m) => m.id === id);
 const industry = (id) => data.industries.find((i) => i.id === id);
 const category = (id) => data.categories.find((c) => c.id === id);
 const forLine = (p) => p.qualifier || industry(p.industry).label;
-const enquiryName = (p) => `${market(p.market).label} · ${p.label}`;
+const enquiryName = (p) => (p.all ? p.label : `${market(p.market).label} · ${p.label}`);
 const enquiryHref = (p) => `/enquiry?product=${encodeURIComponent(enquiryName(p))}`;
 const mtag = (m) => `<span class="p-mtag" data-market="${m.id}"><b>${m.code}</b>${esc(m.label)}</span>`;
+
+const mtags = (p, id = '') => `<span class="p-mtags"${id}>${p.all.map((r) => {
+  const m = market(r);
+  return `<span class="p-mtag" data-market="${m.id}"><b>${m.code}</b>${esc(m.label.replace(' Region', ''))}</span>`;
+}).join('')}</span>`;
+
+// ---------- bearing seals: one shared card when no region is chosen ----------
+// Each region has its own bearing seal entry. With "All markets" they show as a single card
+// carrying every region's tag; inside a region, that region's own entry shows as usual.
+const isBearing = (p) => p.category === 'bearing-seals';
+function combine(list) {
+  if (!list.some(isBearing)) return list;
+  const every = data.products.filter(isBearing);
+  const base = every.find((p) => p.industry === 'multi') || every[0]; // the general-purpose wording
+  const shared = { ...base, label: base.name, qualifier: 'Multi-vehicle applications', all: every.map((p) => p.market) };
+  return [shared, ...list.filter((p) => !isBearing(p))];
+}
 
 // ---------- filtering ----------
 function matches(p, skip) {
@@ -37,7 +54,10 @@ function matches(p, skip) {
   }
   return true;
 }
-const count = (skip, key, value) => data.products.filter((p) => p[key] === value && matches(p, skip)).length;
+const count = (skip, key, value) => {
+  const list = data.products.filter((p) => p[key] === value && matches(p, skip));
+  return (key === 'market' || state.market ? list : combine(list)).length;
+};
 
 // ---------- markets section ----------
 function drawMarkets() {
@@ -49,10 +69,10 @@ function drawMarkets() {
       <span class="p-mcard-pic"><img src="${cover.image}" alt="" width="600" height="480" loading="lazy" /></span>
       <span class="p-mcard-region"><b>${m.code}</b>${esc(m.region)}</span>
       <strong class="p-mcard-title">${esc(m.long)}</strong>
-      <span class="p-mcard-count"><b>${items.length}</b> product categories</span>
+      <span class="p-mcard-count"><b>${items.length}</b> product segments</span>
       <span class="p-mcard-sum">${esc(m.summary)}</span>
       <span class="p-mcard-inds">${inds.map((i) => `<i>${esc(i)}</i>`).join('')}</span>
-      <span class="p-mcard-go">View ${esc(m.label)} range <span aria-hidden="true">&rarr;</span></span>
+      <span class="p-mcard-go">View ${esc(m.label)} <span aria-hidden="true">&rarr;</span></span>
     </a>`;
   }).join('');
   // the cards were added after main.js looked for "reveal" elements: show them as they scroll in
@@ -72,7 +92,7 @@ function drawMarkets() {
 
 // ---------- market tabs and filters ----------
 function drawTabs() {
-  const all = data.products.filter((p) => matches(p, 'market')).length;
+  const all = combine(data.products.filter((p) => matches(p, 'market'))).length;
   $('market-tabs').innerHTML = `<button type="button" data-market="" aria-pressed="${!state.market}">All markets <b>${all}</b></button>`
     + data.markets.map((m) => {
       const n = count('market', 'market', m.id);
@@ -86,7 +106,8 @@ function drawTabs() {
 }
 
 function drawFacet(el, key, list) {
-  const total = data.products.filter((p) => matches(p, key)).length;
+  const found = data.products.filter((p) => matches(p, key));
+  const total = (state.market ? found : combine(found)).length;
   el.innerHTML = `<button type="button" data-value="" aria-pressed="${!state[key].length}"><span>All</span><b>${total}</b></button>`
     + list.map((item) => {
       const n = count(key, key, item.id);
@@ -112,8 +133,8 @@ function drawChips() {
 // ---------- the cards, in groups ----------
 function card(p, n) {
   const m = market(p.market);
-  return `<article class="p-card" id="${p.id}" data-market="${m.id}">
-    <figure class="p-card-img"><img src="${p.image}" width="900" height="900" alt="${esc(p.label)}, ${esc(m.long)}" loading="lazy" />${mtag(m)}<span class="p-shine" aria-hidden="true"></span><span class="p-view" aria-hidden="true">View details <i>&rarr;</i></span></figure>
+  return `<article class="p-card${p.all ? ' is-all' : ''}" id="${p.id}" ${p.all ? '' : `data-market="${m.id}"`}>
+    <figure class="p-card-img"><img src="${p.image}" width="900" height="900" alt="${esc(p.label)}, ${p.all ? 'all regions' : esc(m.long)}" loading="lazy" />${p.all ? mtags(p) : mtag(m)}<span class="p-shine" aria-hidden="true"></span><span class="p-view" aria-hidden="true">View details <i>&rarr;</i></span></figure>
     <div class="p-card-body">
       <p class="p-for">${esc(forLine(p))}</p>
       <h3><button class="p-card-open" type="button" data-id="${p.id}">${esc(p.name)}</button></h3>
@@ -145,17 +166,28 @@ function drawGroups() {
     b.disabled = b.dataset.group === 'market' && !!state.market;
   });
 
-  const list = data.products.filter((p) => matches(p));
+  // show oil seals first, then o-rings, then gaskets; the other types follow in their original order
+  const TYPE_ORDER = ['oil-seals', 'o-rings-hydraulics', 'gaskets'];
+  const rank = (p) => { const i = TYPE_ORDER.indexOf(p.category); return i === -1 ? TYPE_ORDER.length : i; };
+  let list = data.products.filter((p) => matches(p)).sort((a, b) => rank(a) - rank(b));
+  if (!state.market) list = combine(list);
   const order = { market: data.markets, industry: data.industries, category: data.categories }[kind];
   visibleList = [];
   let n = 0;
-  const html = order.map((g) => {
-    const items = list.filter((p) => p[kind] === g.id);
+  // bearing seals always come last, in a group of their own
+  const own = list.filter(isBearing);
+  let html = order.map((g) => {
+    const items = list.filter((p) => p[kind] === g.id && !own.includes(p));
     if (!items.length) return '';
     visibleList.push(...items);
     return `<section class="p-grp" ${kind === 'market' ? `data-market="${g.id}"` : ''}>${groupHead(kind, g.id, items.length)}
       <div class="p-grid">${items.map((p) => card(p, n++)).join('')}</div></section>`;
   }).join('');
+  if (own.length) {
+    visibleList.push(...own);
+    html += `<section class="p-grp">${groupHead('category', 'bearing-seals', own.length)}
+      <div class="p-grid">${own.map((p) => card(p, n++)).join('')}</div></section>`;
+  }
 
   $('groups').innerHTML = html || `<div class="p-empty"><p>No products match these filters.</p>
     <button type="button" class="btn btn-line" data-clear="all">Clear all filters</button></div>`;
@@ -174,7 +206,7 @@ function drawGroups() {
     cards.forEach((c) => cardIO.observe(c));
   }
 
-  const where = state.market ? market(state.market).long : 'products across all markets';
+  const where = state.market ? `products in ${market(state.market).long}` : 'products across all markets';
   $('result-count').innerHTML = `Showing <b>${list.length}</b> ${list.length === 1 ? where.replace('products', 'product') : where}`;
 }
 
@@ -230,10 +262,11 @@ function open(p) {
   current = p;
   const m = market(p.market);
   $('dlg-img').src = p.image;
-  $('dlg-img').alt = `${p.label}, ${m.long}`;
-  $('dlg-mtag').outerHTML = `<span class="p-mtag" id="dlg-mtag" data-market="${m.id}"><b>${m.code}</b>${esc(m.label)}</span>`;
-  dialog.dataset.market = m.id;
-  $('dlg-meta').innerHTML = `<span>${esc(m.long)}</span><span>${esc(industry(p.industry).label)}</span><span>${esc(category(p.category).label)}</span>`;
+  $('dlg-img').alt = `${p.label}, ${p.all ? 'all regions' : m.long}`;
+  $('dlg-mtag').outerHTML = p.all ? mtags(p, ' id="dlg-mtag"')
+    : `<span class="p-mtag" id="dlg-mtag" data-market="${m.id}"><b>${m.code}</b>${esc(m.label)}</span>`;
+  dialog.dataset.market = p.all ? '' : m.id;
+  $('dlg-meta').innerHTML = `<span>${p.all ? 'All regions' : esc(m.long)}</span><span>${esc(industry(p.industry).label)}</span><span>${esc(category(p.category).label)}</span>`;
   $('dlg-title').textContent = p.name;
   $('dlg-for').textContent = forLine(p);
   $('dlg-tagline').textContent = p.tagline;
@@ -241,14 +274,14 @@ function open(p) {
   $('dlg-body').innerHTML = [['Uses', p.uses], ['Significance', p.significance], ['Why choose Silver Seals', p.why]]
     .map(([h, t]) => `<div class="p-sec"><h4>${h}</h4><p>${esc(t)}</p></div>`).join('');
   $('dlg-enquire').href = enquiryHref(p);
-  $('dlg-enquire').textContent = `Enquire about ${m.label} ${p.name}`;
+  $('dlg-enquire').textContent = p.all ? `Enquire about ${p.name}` : `Enquire about ${p.name}, ${m.label}`;
 
   const list = visibleList.includes(p) ? visibleList : [p];
   const i = list.indexOf(p);
   [['dlg-prev', list[i - 1]], ['dlg-next', list[i + 1]]].forEach(([id, other]) => {
     const btn = $(id);
     btn.hidden = !other;
-    if (other) btn.querySelector('span:not([aria-hidden])').textContent = `${other.name} · ${market(other.market).code}`;
+    if (other) btn.querySelector('span:not([aria-hidden])').textContent = `${other.name} · ${other.all ? 'All' : market(other.market).code}`;
   });
 
   if (!dialog.open) dialog.showModal();
@@ -300,7 +333,7 @@ function wire() {
     const b = e.target.closest('[data-clear]');
     if (b) return clear(b.dataset.clear);
     const c = e.target.closest('.p-card');
-    if (c && !e.target.closest('a')) open(byId[c.id]);
+    if (c && !e.target.closest('a')) open(visibleList.find((p) => p.id === c.id) || byId[c.id]);
   });
   $('reset').addEventListener('click', () => { clear('industry'); clear('category'); clear('q'); });
 
@@ -378,7 +411,7 @@ function polish() {
 }
 
 // ---------- start ----------
-fetch('/data/catalogue.json')
+fetch('/data/catalogue.json?v=17')
   .then((res) => res.json())
   .then((json) => {
     data = json;

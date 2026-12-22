@@ -1,0 +1,110 @@
+/* Home page: "Quality at Silver Seals" (light, warm, sits above "Brands we serve") */
+.quality { background: var(--color-background); padding: 104px 0 96px; color: var(--color-text); }
+.q-wrap { width: min(1200px, 91%); margin: 0 auto; }
+
+.q-eyebrow { margin: 0 0 14px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-primary); }
+
+.quality h2 { margin: 0; font-size: clamp(2.3rem, 4.8vw, 3.9rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--color-text); }
+.quality h3 { margin: 0 0 16px; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.15; letter-spacing: -0.02em; }
+
+/* ---------- 1. Hero ---------- */
+.q-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
+.q-lead { margin: 18px 0 14px; font-size: 1.3rem; font-weight: 600; color: var(--color-primary); line-height: 1.4; }
+.q-hero-copy > p:not(.q-eyebrow):not(.q-lead) { color: var(--color-text-muted); line-height: 1.8; max-width: 34rem; margin: 0; }
+
+.q-stats { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.q-stats li { background: var(--color-surface); border-radius: 14px; padding: 18px 16px 16px; box-shadow: var(--shadow); border-top: 3px solid var(--color-primary); }
+.q-stats strong { display: block; font-size: 1.35rem; line-height: 1.2; color: var(--color-text); }
+.q-stats span { display: block; margin-top: 4px; font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.4; }
+
+.q-art { margin: 0; background: var(--color-surface); border-radius: 28px; padding: 22px; box-shadow: 0 24px 60px rgba(32, 30, 29, 0.10); }
+.q-art svg { width: 100%; height: auto; display: block; }
+
+/* ---------- 2. Engineering & testing (dark steel band, the one dark moment) ---------- */
+.q-band { margin-top: 96px; background: var(--color-steel); color: var(--color-text-on-dark); border-radius: 28px; padding: 64px 56px; }
+.q-band .q-eyebrow { color: var(--color-accent); }
+.q-band h3 { color: #fff; }
+.q-band p { color: #c9c4bb; line-height: 1.75; margin: 0 0 26px; }
+.q-split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+
+.q-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.q-checks li { border-left: 3px solid var(--color-accent); padding: 6px 0 6px 18px; color: #c9c4bb; line-height: 1.6; font-size: 0.96rem; }
+.q-checks b { display: block; color: #fff; font-size: 1.05rem; margin-bottom: 2px; }
+
+.q-mat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.q-mat { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; padding: 18px 6px 14px; text-align: center; }
+.q-mat b { display: block; font-size: 1.35rem; color: #fff; line-height: 1.1; }
+.q-mat small { display: block; margin-top: 6px; font-size: 0.66rem; color: #aeb3b9; line-height: 1.3; }
+.q-mat-note { margin: 14px 0 0; font-size: 0.85rem; color: #aeb3b9; }
+
+/* ---------- 3. Certified systems ---------- */
+.q-cert { margin-top: 96px; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 64px; align-items: center; }
+.q-cert-top { display: flex; align-items: center; gap: 22px; margin-bottom: 22px; }
+.q-cert-top svg { width: 120px; height: 120px; flex: 0 0 auto; }
+.q-cert-top h3 { margin: 0; }
+.q-cert > div:first-child > p:not(.q-eyebrow) { color: var(--color-text-muted); line-height: 1.8; }
+.q-pills { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.q-pill { background: var(--color-surface); border-radius: 999px; padding: 10px 18px; box-shadow: var(--shadow); font-size: 0.9rem; color: var(--color-text); }
+.q-pill strong { color: var(--color-primary); }
+
+.q-levels { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.q-level { width: 100%; border-radius: 14px; padding: 16px 22px; color: #fff; background: var(--color-primary); box-shadow: var(--shadow); }
+.q-level:nth-child(1) { background: var(--color-steel); width: 100%; }
+.q-level:nth-child(2) { background: #4a4f56; width: 92%; }
+.q-level:nth-child(3) { background: #7a2027; width: 84%; }
+.q-level:nth-child(4) { background: var(--color-primary); width: 76%; }
+.q-level small { display: block; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.75; }
+.q-level strong { display: block; font-size: 1.02rem; margin-top: 2px; }
+.q-level span { display: block; font-size: 0.86rem; opacity: 0.85; margin-top: 2px; }
+
+/* ---------- 4. Precision & traceability ---------- */
+.q-trace-head { margin-top: 110px; max-width: 46rem; }
+.q-trace-head p:not(.q-eyebrow) { color: var(--color-text-muted); line-height: 1.8; margin: 16px 0 0; }
+.q-steps { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; }
+.q-steps li { background: var(--color-surface); border-radius: 18px; padding: 28px 24px 26px; box-shadow: var(--shadow); position: relative; }
+.q-steps li::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: var(--color-primary); }
+.q-steps li:nth-child(2)::before { background: #a8452b; }
+.q-steps li:nth-child(3)::before { background: var(--color-accent); }
+.q-steps li:nth-child(4)::before { background: var(--color-steel); }
+.q-num { display: inline-flex; width: 42px; height: 42px; align-items: center; justify-content: center; border-radius: 50%; background: var(--color-primary-light); color: var(--color-primary); font-weight: 800; font-size: 0.95rem; }
+.q-steps h4 { margin: 18px 0 8px; font-size: 1.18rem; color: var(--color-text); }
+.q-steps p { margin: 0; font-size: 0.93rem; color: var(--color-text-muted); line-height: 1.65; }
+
+/* ---------- 5. Beyond quality ---------- */
+.q-partner { margin-top: 110px; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: start; }
+.q-partner > div:first-child > p:not(.q-eyebrow) { color: var(--color-text-muted); line-height: 1.8; }
+.q-cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 14px 24px; border-radius: var(--radius); background: var(--color-primary); color: #fff; text-decoration: none; font-weight: 700; transition: background 0.2s; }
+.q-cta:hover { background: var(--color-primary-dark); }
+.q-cards { display: grid; gap: 16px; }
+.q-card { display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: start; background: var(--color-surface); border-radius: 18px; padding: 24px 26px; box-shadow: var(--shadow); }
+.q-card svg { width: 56px; height: 56px; padding: 14px; border-radius: 16px; background: var(--color-primary-light); fill: none; stroke: var(--color-primary); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.q-card h4 { margin: 2px 0 6px; font-size: 1.12rem; color: var(--color-text); }
+.q-card p { margin: 0; color: var(--color-text-muted); font-size: 0.94rem; line-height: 1.65; }
+
+/* ---------- Closing banner ---------- */
+.q-closing { width: min(1200px, 91%); margin: 110px auto 0; background: var(--color-primary); color: #fff; border-radius: 28px; padding: 72px 56px; text-align: center; }
+.q-closing-inner { width: min(760px, 100%); }
+.q-closing .q-eyebrow { color: #F3D9A4; }
+.q-closing h2 { color: #fff; font-size: clamp(2.2rem, 4.4vw, 3.5rem); margin-bottom: 20px; }
+.q-closing p { color: #F6E3E4; font-size: 1.08rem; line-height: 1.75; margin: 0 auto; max-width: 40rem; }
+.q-closing-cta-line { margin-top: 18px !important; font-size: 1.3rem !important; font-weight: 700; color: #fff !important; }
+.q-closing-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; padding: 15px 28px; border-radius: var(--radius); background: #fff; color: var(--color-primary); text-decoration: none; font-weight: 700; transition: background 0.2s; }
+.q-closing-btn:hover { background: var(--color-primary-light); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .q-hero, .q-split, .q-cert, .q-partner { grid-template-columns: 1fr; gap: 40px; }
+  .q-band { padding: 48px 32px; }
+  .q-mat-grid { grid-template-columns: repeat(5, 1fr); }
+  .q-steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .quality { padding: 72px 0 64px; }
+  .q-stats { grid-template-columns: repeat(2, 1fr); }
+  .q-band { padding: 40px 22px; border-radius: 20px; }
+  .q-mat-grid { grid-template-columns: repeat(3, 1fr); }
+  .q-steps { grid-template-columns: 1fr; }
+  .q-card { grid-template-columns: 1fr; }
+  .q-closing { padding: 52px 24px; border-radius: 20px; margin-top: 72px; }
+  .q-cert-top { flex-direction: column; align-items: flex-start; }
+}

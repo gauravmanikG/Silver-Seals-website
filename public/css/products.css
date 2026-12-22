@@ -7,6 +7,7 @@
 [data-market="european"]       { --m: #5B8DEF; }
 [data-market="latin-american"] { --m: #2FB487; }
 [data-market="north-american"] { --m: #F0685A; }
+[data-market="japanese"]       { --m: #B48CF2; }
 .products-page { --m: #E0464F; --line: rgba(255,255,255,.1); --card: #0e0e10; }
 
 .products-page main { overflow: clip; }
@@ -35,7 +36,7 @@ body.products-page .site-header { background: #010101; }
 .p-markets-head { max-width: 760px; margin-bottom: 56px; }
 .p-markets-head h2 { margin: 0 0 18px; font-size: clamp(2.1rem, 4.2vw, 3.4rem); line-height: 1.06; letter-spacing: -.03em; }
 .p-markets-head > p:last-child { max-width: 60ch; margin: 0; line-height: 1.75; color: rgba(255,255,255,.66); }
-.p-market-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.p-market-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
 
 .p-mcard { --px: 26px; --pt: 30px; position: relative; display: flex; flex-direction: column; min-height: 470px; padding: var(--pt) var(--px) 26px; overflow: hidden; color: #fff; text-decoration: none;
   background: linear-gradient(180deg, color-mix(in srgb, var(--m) 14%, #0d0d0f) 0%, #0d0d0f 46%);
@@ -259,8 +260,8 @@ html:has(.p-dlg[open]), html.p-drawer-open { overflow: hidden; }
 
 /* ---------- Hero: light panel, product photo (seals on a podium, world map, red ribbon) on the right ---------- */
 .products-page .p-hero { position: relative; display: flex; align-items: center; overflow: hidden; min-height: 100svh; padding: calc(var(--header-h) + 36px) 0 60px; background: linear-gradient(180deg, #f7f7f8, #ececee); color: #111; }
-.p-hero-media { position: absolute; top: 0; right: -4vw; bottom: 0; height: 100%; width: auto; max-width: 74%; aspect-ratio: 1316 / 1052; margin: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
-.products-page main .p-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: left center; animation: p-drift 20s ease-out both; }
+.p-hero-media { position: absolute; top: 0; right: 0; bottom: 0; height: 100%; width: auto; max-width: 74%; aspect-ratio: 1004 / 784; margin: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
+.products-page main .p-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: right bottom; animation: p-drift 20s ease-out both; }
 @keyframes p-drift { from { transform: scale(1.05); } to { transform: none; } }
 .p-hero-copy { position: relative; z-index: 1; }
 .products-page .p-hero .eyebrow { letter-spacing: .38em; text-transform: uppercase; font-size: .8rem; color: #111; }
@@ -378,11 +379,12 @@ html:has(.p-dlg[open]), html.p-drawer-open { overflow: hidden; }
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1180px) {
   .p-market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p-mcard:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .p-mcard { min-height: 0; }
   .p-shop { grid-template-columns: 260px minmax(0, 1fr); gap: 28px; }
 }
 @media (max-width: 900px) {
-  .p-hero-media { right: 0; width: 100%; max-width: none; -webkit-mask-image: none; mask-image: none; }
+  .p-hero-media { top: 0; right: 0; height: 100%; width: 100%; max-width: none; -webkit-mask-image: none; mask-image: none; }
   .products-page main .p-hero-media img { object-position: 70% center; }
   .p-hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(247,247,248,.94), rgba(247,247,248,.82) 55%, rgba(236,236,238,.9)); }
   .products-page .p-hero h1 { max-width: 11ch; }
@@ -423,3 +425,15 @@ html:has(.p-dlg[open]), html.p-drawer-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
 }
+
+/* bearing seals shown once for all regions: every region's tag on the one card */
+.p-card.is-all { --m: #8f1d24; }
+.p-mtags { position: absolute; top: 14px; left: 14px; right: 14px; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; }
+.p-mtags .p-mtag { position: static; }
+.p-dlg-img .p-mtags { top: 18px; left: 18px; }
+/* compact tags: India, Europe and Latin America on the first line, North America on the second */
+.p-mtags { gap: 4px; }
+.p-mtags::after { content: ""; order: 1; flex-basis: 100%; height: 0; margin-top: -4px; }
+.p-mtags .p-mtag:nth-child(n+4) { order: 2; }
+.p-mtags .p-mtag { gap: 4px; padding: 2px 7px 2px 2px; font-size: .56rem; letter-spacing: 0; }
+.p-mtags .p-mtag b { padding: 2px 4px; font-size: .54rem; letter-spacing: 0; }
