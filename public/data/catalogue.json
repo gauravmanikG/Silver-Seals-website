@@ -601,20 +601,6 @@
       "image": "/assets/images/products/international/eu-moulded-rubber-gaskets-hcv.webp"
     },
     {
-      "id": "latam-wheel-hub-seals",
-      "market": "latin-american",
-      "industry": "multi",
-      "category": "oil-seals",
-      "name": "Wheel Hub Seals",
-      "qualifier": "",
-      "label": "Wheel Hub Seals",
-      "tagline": "Wheel-end protection that starts with the right seal.",
-      "uses": "Wheel hub seals retain the specified lubricant and limit contamination at the rotating wheel-end assembly. The Latin American catalogue includes metal-cased, rubber-covered and unitized-style profiles for different hub and axle requirements.",
-      "significance": "Lubricant loss and contaminant entry can shorten bearing service and lead to repeated workshop visits. The correct seal profile and mating fit help protect the hub's lubrication environment through normal vehicle operation.",
-      "why": "We put the wheel-end environment at the centre of our sealing approach. Silver Seals focuses on case fit, lip geometry and appropriate construction, bringing customers a range built around the practical demands of bearing protection and lubricant retention.",
-      "image": "/assets/images/products/international/latam-wheel-hub-seals.webp"
-    },
-    {
       "id": "latam-radial-shaft-seals",
       "market": "latin-american",
       "industry": "multi",
@@ -633,9 +619,9 @@
       "market": "latin-american",
       "industry": "multi",
       "category": "oil-seals",
-      "name": "Differential Pinion Seals",
+      "name": "Pinion Seals",
       "qualifier": "",
-      "label": "Differential Pinion Seals",
+      "label": "Pinion Seals",
       "tagline": "Keep axle lubricant where the gearset needs it.",
       "uses": "Differential pinion seals retain axle lubricant around the rotating pinion input shaft or yoke. The correct design is matched to the shaft interface, housing and lubricant requirements of the particular differential.",
       "significance": "A leak at the pinion can gradually reduce lubricant available to gears and bearings. A well-matched replacement seal helps protect the axle assembly and supports clean, predictable driveline maintenance.",
