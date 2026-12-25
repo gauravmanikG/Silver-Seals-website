@@ -437,3 +437,10 @@ html:has(.p-dlg[open]), html.p-drawer-open { overflow: hidden; }
 .p-mtags .p-mtag:nth-child(n+4) { order: 2; }
 .p-mtags .p-mtag { gap: 4px; padding: 2px 7px 2px 2px; font-size: .56rem; letter-spacing: 0; }
 .p-mtags .p-mtag b { padding: 2px 4px; font-size: .54rem; letter-spacing: 0; }
+
+/* country tags shown on the cards of a region that lists them (set with "countries" in catalogue.json) */
+.p-countries { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.p-countries span { font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border: 1px solid color-mix(in srgb, var(--m) 60%, transparent); border-radius: 99px; color: var(--color-text); background: rgba(0, 0, 0, .04); transition: color .3s, background .3s, border-color .3s; }
+/* dark cards: white text; white cards: black text */
+.p-countries span, .p-card:hover .p-countries span { color: #fff; background: rgba(255, 255, 255, .08); }
+.p-card:nth-child(odd) .p-countries span, .p-card:nth-child(odd):hover .p-countries span { color: #111; background: rgba(0, 0, 0, .05); border-color: color-mix(in srgb, var(--m) 70%, #000); }

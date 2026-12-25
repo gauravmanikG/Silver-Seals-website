@@ -223,7 +223,7 @@ html.js .cert.reveal.is-visible { transform: none; transition: opacity 0.8s ease
 @media (max-width: 960px) { .achievements-page .why li { padding-bottom: 28px; } }
 
 /* ---------- Certificates of Merit, under the trophies ---------- */
-.merits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; margin-top: 88px; padding-top: 64px; border-top: 1px solid var(--color-steel-soft); }
+.merits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin-top: 88px; padding-top: 64px; border-top: 1px solid var(--color-steel-soft); }
 .merit { text-align: center; }
 .merit-frame { position: relative; overflow: hidden; margin-bottom: 22px; box-shadow: 0 24px 40px rgba(0, 0, 0, 0.6), 0 0 44px rgba(255, 214, 160, 0.1); transition: translate 0.4s ease, box-shadow 0.4s ease; }
 .achievements-page main .merit-frame img { display: block; width: 100%; height: auto; aspect-ratio: 760 / 928; object-fit: cover; }

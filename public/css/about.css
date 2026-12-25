@@ -62,6 +62,7 @@
 }
 .a-lede { max-width: 46ch; opacity: 0.75; margin: 0 0 34px; }
 .a-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.a-industries { margin: 0 0 30px; max-width: 46ch; opacity: 0.75; }
 .about-page .btn { border-radius: 2px; padding: 14px 28px; transition: background 0.25s, color 0.25s, transform 0.25s; }
 .about-page .btn:hover { transform: translateY(-2px); }
 .about-page .btn-line { background: transparent; border: 1px solid var(--color-surface); color: var(--color-surface); }
@@ -160,7 +161,7 @@
   padding: 0;
   margin: 44px 0 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
 }
 .glance li { border: 1px solid rgba(255, 255, 255, 0.22); padding: 34px 16px 28px; }
@@ -177,9 +178,10 @@
   stroke-linejoin: round;
 }
 .glance h3 { font-size: 1.05rem; margin: 0; }
-.glance .reveal:nth-child(4n+2) { transition-delay: 0.1s; }
-.glance .reveal:nth-child(4n+3) { transition-delay: 0.2s; }
-.glance .reveal:nth-child(4n) { transition-delay: 0.3s; }
+.glance .reveal:nth-child(5n+2) { transition-delay: 0.1s; }
+.glance .reveal:nth-child(5n+3) { transition-delay: 0.2s; }
+.glance .reveal:nth-child(5n+4) { transition-delay: 0.3s; }
+.glance .reveal:nth-child(5n) { transition-delay: 0.4s; }
 @media (max-width: 960px) {
   .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }

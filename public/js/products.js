@@ -137,6 +137,7 @@ function card(p, n) {
     <figure class="p-card-img"><img src="${p.image}" width="900" height="900" alt="${esc(p.label)}, ${p.all ? 'all regions' : esc(m.long)}" loading="lazy" />${p.all ? mtags(p) : mtag(m)}<span class="p-shine" aria-hidden="true"></span><span class="p-view" aria-hidden="true">View details <i>&rarr;</i></span></figure>
     <div class="p-card-body">
       <p class="p-for">${esc(forLine(p))}</p>
+      ${m.countries ? `<p class="p-countries">${m.countries.map((c) => `<span>${esc(c)}</span>`).join('')}</p>` : ''}
       <h3><button class="p-card-open" type="button" data-id="${p.id}">${esc(p.name)}</button></h3>
       <p class="p-card-text">${esc(p.tagline || p.uses)}</p>
       <div class="p-card-foot">
@@ -167,7 +168,10 @@ function drawGroups() {
   });
 
   // show oil seals first, then o-rings, then gaskets; the other types follow in their original order
-  const TYPE_ORDER = ['oil-seals', 'o-rings-hydraulics', 'gaskets'];
+  // European region: oil seals, then valve stem seals, then gaskets
+  const TYPE_ORDER = state.market === 'european'
+    ? ['oil-seals', 'valve-stem-seals', 'gaskets']
+    : ['oil-seals', 'o-rings-hydraulics', 'gaskets'];
   const rank = (p) => { const i = TYPE_ORDER.indexOf(p.category); return i === -1 ? TYPE_ORDER.length : i; };
   let list = data.products.filter((p) => matches(p)).sort((a, b) => rank(a) - rank(b));
   if (!state.market) list = combine(list);
@@ -411,7 +415,7 @@ function polish() {
 }
 
 // ---------- start ----------
-fetch('/data/catalogue.json?v=17')
+fetch('/data/catalogue.json?v=31')
   .then((res) => res.json())
   .then((json) => {
     data = json;

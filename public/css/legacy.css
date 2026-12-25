@@ -126,12 +126,20 @@ html:has(.legacy-page) { scroll-behavior: smooth; }
 
 .step-year { margin: 0 0 6px; font-size: clamp(2.8rem, 6vw, 4.6rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--color-primary); }
 .story h3 { margin: 0 0 10px; font-size: 1.3rem; }
+/* in the timeline text, show the registered mark as a plain ® character (the drawn icon is too small to read) */
+.legacy-page .story .wm-r {
+  background: none; width: auto; height: auto; overflow: visible; text-indent: 0;
+  top: -0.35em; margin-left: 0.04em; font-size: 0.6em; line-height: 1; color: inherit; vertical-align: baseline;
+}
 .story p:last-child { margin: 0; line-height: 1.75; color: var(--color-text-muted); }
 
 /* every second step is mirrored */
 .step:nth-child(even) .shot { order: 2; }
-.step:nth-child(odd) .story { text-align: left; }
-.step:nth-child(even) .story { text-align: right; }
+/* years alternate: odd steps sit left of the centre line, even steps sit right of it */
+@media (min-width: 761px) {
+  .step:nth-child(odd) .story { grid-column: 1; text-align: right; }
+  .step:nth-child(even) .story { grid-column: 2; text-align: left; }
+}
 
 /* picture and text slide in from their own sides */
 html.js .step.reveal { opacity: 1; transform: none; }
