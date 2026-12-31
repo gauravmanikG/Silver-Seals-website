@@ -23,11 +23,15 @@ const category = (id) => data.categories.find((c) => c.id === id);
 const forLine = (p) => p.qualifier || industry(p.industry).label;
 const enquiryName = (p) => (p.all ? p.label : `${market(p.market).label} · ${p.label}`);
 const enquiryHref = (p) => `/enquiry?product=${encodeURIComponent(enquiryName(p))}`;
-const mtag = (m) => `<span class="p-mtag" data-market="${m.id}"><b>${m.code}</b>${esc(m.label)}</span>`;
+// the name beside the short code, without repeating it ("APAC" + "Region", not "APAC" + "APAC Region")
+const afterCode = (m, name) => esc(name.startsWith(`${m.code} `) ? name.slice(m.code.length + 1) : name);
+const mtag = (m) => `<span class="p-mtag" data-market="${m.id}"><b>${m.code}</b>${afterCode(m, m.label)}</span>`;
 
 const mtags = (p, id = '') => `<span class="p-mtags"${id}>${p.all.map((r) => {
   const m = market(r);
-  return `<span class="p-mtag" data-market="${m.id}"><b>${m.code}</b>${esc(m.label.replace(' Region', ''))}</span>`;
+  const name = m.label.replace(' Region', '');
+  // when the name is the code itself (APAC), the badge alone is enough
+  return `<span class="p-mtag" data-market="${m.id}"${name === m.code ? ' style="padding-right:2px"' : ''}><b>${m.code}</b>${name === m.code ? '' : esc(name)}</span>`;
 }).join('')}</span>`;
 
 // ---------- bearing seals: one shared card when no region is chosen ----------
@@ -67,7 +71,7 @@ function drawMarkets() {
     const cover = byId[m.cover] || items[0];
     return `<a class="p-mcard reveal" data-market="${m.id}" href="/products?market=${m.id}#range" style="--n:${n}">
       <span class="p-mcard-pic"><img src="${cover.image}" alt="" width="600" height="480" loading="lazy" /></span>
-      <span class="p-mcard-region"><b>${m.code}</b>${esc(m.region)}</span>
+      <span class="p-mcard-region"><b>${m.code}</b>${afterCode(m, m.region)}</span>
       <strong class="p-mcard-title">${esc(m.long)}</strong>
       <span class="p-mcard-count"><b>${items.length}</b> product segments</span>
       <span class="p-mcard-sum">${esc(m.summary)}</span>
@@ -268,7 +272,7 @@ function open(p) {
   $('dlg-img').src = p.image;
   $('dlg-img').alt = `${p.label}, ${p.all ? 'all regions' : m.long}`;
   $('dlg-mtag').outerHTML = p.all ? mtags(p, ' id="dlg-mtag"')
-    : `<span class="p-mtag" id="dlg-mtag" data-market="${m.id}"><b>${m.code}</b>${esc(m.label)}</span>`;
+    : `<span class="p-mtag" id="dlg-mtag" data-market="${m.id}"><b>${m.code}</b>${afterCode(m, m.label)}</span>`;
   dialog.dataset.market = p.all ? '' : m.id;
   $('dlg-meta').innerHTML = `<span>${p.all ? 'All regions' : esc(m.long)}</span><span>${esc(industry(p.industry).label)}</span><span>${esc(category(p.category).label)}</span>`;
   $('dlg-title').textContent = p.name;
@@ -340,6 +344,12 @@ function wire() {
     if (c && !e.target.closest('a')) open(visibleList.find((p) => p.id === c.id) || byId[c.id]);
   });
   $('reset').addEventListener('click', () => { clear('industry'); clear('category'); clear('q'); });
+
+  // a suggestion picked in the header while already on this page
+  window.addEventListener('hashchange', () => {
+    const p = byId[location.hash.slice(1)];
+    if (p) open(p);
+  });
 
   // filters drawer (small screens)
   const side = $('filters');
@@ -415,7 +425,7 @@ function polish() {
 }
 
 // ---------- start ----------
-fetch('/data/catalogue.json?v=31')
+fetch('/data/catalogue.json?v=38')
   .then((res) => res.json())
   .then((json) => {
     data = json;

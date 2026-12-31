@@ -5,7 +5,7 @@ A simple, fast website built with:
 | Part | Technology |
 |------|-----------|
 | Backend / API | Node.js + Express |
-| Database | PostgreSQL (`pg` driver) |
+| Enquiry email | Nodemailer via Google Workspace (no database) |
 | Frontend | Plain HTML, CSS, and ES modules (no build step) |
 | 3D (products and gallery) | Three.js (GLB/GLTF models) |
 
@@ -18,7 +18,7 @@ A simple, fast website built with:
 | Achievements | `public/achievements.html` | ACMA awards and certificates; images in `public/assets/images/achievements/` |
 | Products | `public/products.html` | Domestic, European, Latin American and North American ranges; filter by market, industry and product type |
 | 3D Gallery | `public/gallery.html` | Walk into a hall and open any door |
-| Enquiry | `public/enquiry.html` | Saved to PostgreSQL table `enquiries` |
+| Enquiry | `public/enquiry.html` | Emailed to sales@silverseals.com, not stored |
 
 Page addresses have no `.html`: `/about` serves `public/about.html`.
 
@@ -28,9 +28,7 @@ Page addresses have no `.html`: `/about` serves `public/about.html`.
 website/
 ├── server/
 │   ├── index.js          # Express server (serves the site + API)
-│   ├── db.js             # PostgreSQL connection pool
-│   ├── schema.sql        # Database tables
-│   ├── migrate.js        # Creates the tables (npm run db:init)
+│   ├── mailer.js         # Builds and sends the enquiry email
 │   └── routes/
 │       └── enquiries.js  # POST /api/enquiries
 ├── public/               # Everything the browser loads
@@ -55,28 +53,16 @@ website/
 
 ### Requirements
 - Node.js 18 or newer (you have v22)
-- PostgreSQL 14 or newer (you have 18)
-
-### Create the database
-Open **psql** (or pgAdmin) and run:
-
-```sql
-CREATE DATABASE silver_muller;
-```
 
 ### Configure the app
 ```bash
 copy .env.example .env      # Windows (use cp on Mac/Linux)
 ```
-Open `.env` and set your PostgreSQL password:
-```
-DATABASE_URL=postgres://postgres:YOUR_PASSWORD@localhost:5432/silver_muller
-```
+Open `.env` and fill in `SMTP_PASS` (see section 5).
 
-### Install and create the tables
+### Install
 ```bash
 npm install
-npm run db:init
 ```
 
 ### Run the website
@@ -158,31 +144,13 @@ The gallery supports up to 4 doors. To add more doors, edit `BAY_LAYOUT` in `pub
 
 ---
 
-## 5. Enquiries in PostgreSQL
+## 5. Enquiries by email
 
-Form submissions go to `POST /api/enquiries` and are stored in the `enquiries` table:
+Form submissions go to `POST /api/enquiries` and are emailed from enquiry@silverseals.com to sales@silverseals.com. Nothing is stored on the server. "Reply" on the email answers the customer.
 
-| Column | Type | Notes |
-|--------|------|-------|
-| id | SERIAL | Auto number |
-| name | VARCHAR(120) | Required |
-| email | VARCHAR(255) | Required, validated |
-| phone | VARCHAR(30) | Optional |
-| company | VARCHAR(160) | Optional |
-| oem_number | VARCHAR(100) | Optional, the OEM part number typed by the visitor |
-| product_interest | VARCHAR(160) | Set automatically when the visitor came from a product's "Enquire" button |
-| message | TEXT | Required |
-| ip_address | INET | Stored for spam control |
-| user_agent | VARCHAR(500) | Browser info |
-| created_at | TIMESTAMPTZ | Set automatically |
+The visitor sees "Thank you" only after the mail server has accepted the email. Otherwise they are asked to try again or write to sales@silverseals.com.
 
-View the latest enquiries in psql:
-```sql
-SELECT id, name, email, oem_number, product_interest, created_at
-FROM enquiries
-ORDER BY created_at DESC
-LIMIT 20;
-```
+Settings in `.env`: `SMTP_USER`, `SMTP_PASS` (a Google App password, not the normal password) and `ENQUIRY_TO`.
 
 Spam protection: a hidden "website" field catches simple bots, and all inputs are length-limited and validated on the server.
 
@@ -190,14 +158,30 @@ Spam protection: a hidden "website" field catches simple bots, and all inputs ar
 
 ## 6. Health check
 
-`GET /api/health` returns `{"ok": true, "database": "connected"}` when the server can reach PostgreSQL.
+`GET /api/health` returns `{"ok": true, "website": "running", "email": "configured"}`. `not configured` means `SMTP_USER` / `SMTP_PASS` are missing.
 
 ---
+
+## 7. OEM number search (header)
+
+Anyone can type an OEM number in the header.
+
+Every OEM number has its own page at `/<number>-<size>-<application>` (e.g. `/90450040-46.15x80x16.5-jcb`; the number alone redirects there), made by `server/oemPages.js` from `public/seal.html` so Google can list it. Sizes shared by two or more OEM numbers also have a page, e.g. `/size/70x90x10`. `/sitemap-oem.xml` lists them all and updates itself with the data. `/seal` only shows the search box and "No seal found".
+
+To update the list, run this with **all** the Excels (each run replaces the whole list) and restart the server:
+
+```
+python scripts/import-seals.py "C:/path/to/Domestic+Repair kit.xlsx" "C:/path/to/Export-Item Master - Clean Seal Images.xlsx"
+```
+
+- The Type column is shown as "Design": the drawing in that cell. Pictures not to show are listed by SMS code in the script (`SKIP_PHOTO`, `SKIP_DESIGN`).
+- It reads the first tab of each and copies only the columns listed at the top of the script; empty cells are not shown.
+- The data goes to `server/data/seals.json`, which visitors cannot download. Never put the Excel in `public/`.
+- One OEM cell may hold several numbers, separated by commas, `|` or new lines. Rows without an OEM number are skipped.
+- The customer login (`/parts`) is separate: it searches the sheet in S3 (`PARTS_S3_*` in `.env`) and shows every column.
 
 ## Next steps (suggested)
 
 - **Replace placeholder text** (search for `TODO` in `public/`) with real company content.
-- **Admin page** to view enquiries (protected with a login).
-- **Email notification** to the sales team when an enquiry arrives (e.g. with Nodemailer).
-- **Hosting**: Render, Railway, or a VPS (Ubuntu + Nginx + PM2) all work well for Node + PostgreSQL.
+- **Hosting**: Render, Railway, or a VPS (Ubuntu + Nginx + PM2) all work well for Node.
 - **Company logo and colours**: edit the variables at the top of `public/css/style.css`.

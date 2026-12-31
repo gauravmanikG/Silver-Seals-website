@@ -6,6 +6,7 @@ const submitBtn = form.querySelector('button[type="submit"]');
 // Arriving from an "Enquire" button on the products page (e.g. ?product=European · Oil Seals – HCV):
 // send that product along with the enquiry in a hidden field.
 productField.value = (new URLSearchParams(location.search).get('product') || '').slice(0, 160);
+document.getElementById('oem_number').value = (new URLSearchParams(location.search).get('oem') || '').slice(0, 100);
 
 function setStatus(message, type) {
   statusEl.textContent = message;

@@ -16,7 +16,7 @@ step "System updates and automatic security updates"
 apt-get update -q
 apt-get upgrade -yq
 apt-get install -yq ca-certificates curl gnupg ufw fail2ban unattended-upgrades \
-  nginx postgresql postgresql-contrib certbot
+  nginx certbot
 dpkg-reconfigure -f noninteractive unattended-upgrades
 timedatectl set-timezone Asia/Kolkata || true
 
@@ -46,37 +46,26 @@ systemctl enable --now fail2ban
 
 step "App user and folders"
 id -u $APP >/dev/null 2>&1 || useradd --system --home $BASE --shell /usr/sbin/nologin $APP
-mkdir -p $BASE/releases $BASE/shared /var/www/letsencrypt /var/backups/$APP
+mkdir -p $BASE/releases $BASE/shared /var/www/letsencrypt
 chown -R $APP:$APP $BASE/shared
 
-step "PostgreSQL: database and user (password generated here, stored only in $BASE/shared/.env)"
+step "Settings file ($BASE/shared/.env)"
 ENV_FILE=$BASE/shared/.env
 if [ ! -f "$ENV_FILE" ]; then
-  DB_PASS="$(openssl rand -hex 24)"
-  sudo -u postgres psql -v ON_ERROR_STOP=1 -q <<SQL
-DO \$\$ BEGIN
-  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'silver_app') THEN
-    CREATE ROLE silver_app LOGIN PASSWORD '$DB_PASS';
-  ELSE
-    ALTER ROLE silver_app PASSWORD '$DB_PASS';
-  END IF;
-END \$\$;
-SQL
-  sudo -u postgres psql -tAc "SELECT 1 FROM pg_database WHERE datname='silver_muller'" | grep -q 1 \
-    || sudo -u postgres createdb -O silver_app silver_muller
+  # SMTP_PASS (Google App password) is filled in by hand on the server; the enquiry form needs it
   cat > "$ENV_FILE" <<ENV
 PORT=3000
 HOST=127.0.0.1
 TRUST_PROXY=1
-DATABASE_URL=postgres://silver_app:$DB_PASS@127.0.0.1:5432/silver_muller
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_USER=enquiry@silverseals.com
+SMTP_PASS=
+ENQUIRY_TO=sales@silverseals.com
 ENV
   chown $APP:$APP "$ENV_FILE"
   chmod 600 "$ENV_FILE"
 fi
-# PostgreSQL listens on this machine only (Ubuntu default); make sure of it
-grep -Rq "^listen_addresses" /etc/postgresql/*/main/postgresql.conf \
-  || echo "listen_addresses = 'localhost'" >> "$(ls /etc/postgresql/*/main/postgresql.conf | head -1)"
-systemctl restart postgresql
 
 step "Website service (starts on boot, restarts within 2 s if it ever stops)"
 install -m 644 "$KIT/silverseals.service" /etc/systemd/system/$APP.service
@@ -94,10 +83,6 @@ sed -i 's/^\(\s*\)#\?\s*server_tokens .*/\1server_tokens off;/' /etc/nginx/nginx
 nginx -t
 systemctl enable nginx
 systemctl reload nginx || systemctl restart nginx
-
-step "Nightly database backup (03:30, keeps 14 days)"
-install -m 755 "$KIT/backup.sh" /usr/local/sbin/$APP-backup
-echo "30 3 * * * root /usr/local/sbin/$APP-backup >/dev/null 2>&1" > /etc/cron.d/$APP-backup
 
 step "SSH: key login only (password login switched off)"
 if [ -s /root/.ssh/authorized_keys ]; then

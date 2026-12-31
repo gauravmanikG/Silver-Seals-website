@@ -41,7 +41,7 @@
       "label": "APAC Region",
       "long": "Japanese, Korean, Chinese",
       "region": "APAC Region",
-      "code": "JP",
+      "code": "APAC",
       "countries": ["Japanese", "Korean", "Chinese"],
       "summary": "Engine, transmission and axle sealing for Japanese applications, matched by size and part reference.",
       "cover": "japan-crankshaft-seals"
@@ -107,7 +107,7 @@
     {
       "id": "components",
       "label": "Wheel-end & precision parts",
-      "summary": "ABS rings and hub spacers for wheel-end assemblies."
+      "summary": "ABS rings, hub spacers and axle nuts for wheel-end assemblies."
     }
   ],
   "products": [
@@ -417,7 +417,7 @@
       "uses": "Commercial-vehicle crankshaft seals retain engine oil at the front and rear of the crankshaft and keep dirt out. Rubber-covered designs with moulded ribs and a metal case are matched to the larger shaft diameters and demanding duty of truck and bus engines.",
       "significance": "Commercial engines run long hours under high load. A correctly matched crankshaft seal prevents oil loss at the timing cover and flywheel end, protecting the clutch, the engine bay and uptime.",
       "why": "We focus on case stability, lip geometry and material suitability for sustained heat and load. Silver Seals builds crankshaft seals for the working life of a commercial engine.",
-      "image": "/assets/images/products/international/eu-crankshaft-seals-hcv.webp"
+      "image": "/assets/images/products/international/eu-crankshaft-seals-hcv.webp?v=2"
     },
     {
       "id": "eu-wheel-seals-hcv",
@@ -725,7 +725,7 @@
       "uses": "HCV axle and wheel seals retain lubricant in specified steer, drive and trailer wheel-end arrangements. The catalogue includes several constructions and sizes, which must be matched to the particular axle, hub and installation method.",
       "significance": "Wheel-end protection depends on the seal working correctly with the bearings, lubricant and mating surfaces. Appropriate seal selection helps control contamination and leakage while supporting predictable fleet maintenance.",
       "why": "We build our wheel-end offering around the assembly it protects. Silver Seals focuses on construction, seating and sealing contact, bringing together several profiles for commercial axle applications with an emphasis on practical fit and dependable lubricant protection.",
-      "image": "/assets/images/products/international/na-axle-wheel-seals-hcv.webp"
+      "image": "/assets/images/products/international/na-axle-wheel-seals-hcv.webp?v=2"
     },
     {
       "id": "na-axle-shaft-seals-hcv",
@@ -798,6 +798,20 @@
       "image": "/assets/images/products/international/na-hub-spacers-hcv.webp"
     },
     {
+      "id": "na-axle-nuts-hcv",
+      "market": "north-american",
+      "industry": "hcv",
+      "category": "components",
+      "name": "Axle Nuts",
+      "qualifier": "Commercial vehicles",
+      "label": "Axle Nuts – HCV",
+      "tagline": "Holding the wheel end securely on the axle.",
+      "uses": "Axle nuts thread onto the axle spindle and hold the hub and wheel bearings in position on commercial vehicles. The range covers different sizes and thread forms, which must be matched to the particular axle and hub.",
+      "significance": "The axle nut keeps the wheel bearings at their specified adjustment. The correct nut, tightened and locked to the axle maker's instructions, supports bearing life and helps the wheel seal run as intended.",
+      "why": "We focus on clean threads, accurate dimensions and a secure locking arrangement, so the nut matches the wheel end it is specified for.",
+      "image": "/assets/images/products/international/na-axle-nuts-hcv.webp"
+    },
+    {
       "id": "na-wheel-seals-lcv",
       "market": "north-american",
       "industry": "hcv",
@@ -809,7 +823,7 @@
       "uses": "LCV wheel seals retain the appropriate lubricant and protect the bearing environment at specified wheel hubs. The range includes different cup depths, case finishes and lip arrangements for varied pickup and light-truck applications.",
       "significance": "Wheel hubs face road dirt, water and repeated operating cycles. An appropriate seal and sound mating surfaces help preserve the lubrication barrier, supporting clean wheel-end service and reducing leakage-related repeat work.",
       "why": "Our wheel-seal approach begins with the hub, lubricant and running surface. Silver Seals focuses on the case and lip arrangement together, creating a range that puts the practical needs of pickups and light commercial vehicles at the centre.",
-      "image": "/assets/images/products/international/na-wheel-seals-lcv.webp?v=2"
+      "image": "/assets/images/products/international/na-wheel-seals-lcv.webp?v=3"
     },
     {
       "id": "na-multipurpose-shaft-seals-lcv",
@@ -907,7 +921,7 @@
       "uses": "Bearing seals protect the wheel, steering-head and gearbox bearings of two- and three-wheelers. They retain grease and keep out dust, water and road grime. The correct size and lip design depends on the bearing, shaft and housing.",
       "significance": "A bearing that loses its grease or takes in dirt wears quickly and becomes noisy. A well-fitted bearing seal helps it run smoothly and last longer between services.",
       "why": "Our bearing seal range is built for the demands of everyday riding. We focus on secure housing fit, reliable lip contact and grease retention for each bearing position.",
-      "image": "/assets/images/products/families/bearing-seals-indian.webp"
+      "image": "/assets/images/products/families/bearing-seals-indian.webp?v=2"
     },
     {
       "id": "eu-bearing-seals-hcv",
@@ -921,7 +935,7 @@
       "uses": "HCV bearing seals protect wheel-hub and axle bearings from grease loss and contamination. Each one is matched to the bearing, shaft and housing of its position on the commercial vehicle.",
       "significance": "Bearings carry heavy loads in commercial vehicles. Keeping grease clean and in place helps prevent premature bearing failure and unplanned downtime.",
       "why": "We design HCV bearing seals around accurate housing fit, durable rubber compounds and controlled lip contact, for long service intervals on demanding routes.",
-      "image": "/assets/images/products/families/bearing-seals-indian.webp"
+      "image": "/assets/images/products/families/bearing-seals-indian.webp?v=2"
     },
     {
       "id": "latam-bearing-seals",
@@ -935,7 +949,7 @@
       "uses": "Bearing seals retain grease and exclude dirt at bearing positions across a range of vehicles, including wheel hubs, pinions and shafts. The right seal depends on the bearing and housing dimensions.",
       "significance": "A bearing protected from contamination and grease loss lasts longer and runs more smoothly, reducing repairs and downtime.",
       "why": "At Silver Seals, bearing seal selection begins with the application. We focus on housing fit, lip geometry and grease compatibility for dependable everyday performance.",
-      "image": "/assets/images/products/families/bearing-seals-indian.webp"
+      "image": "/assets/images/products/families/bearing-seals-indian.webp?v=2"
     },
     {
       "id": "latam-radial-shaft-seals-pc",
@@ -1033,7 +1047,7 @@
       "uses": "Bearing seals keep grease around wheel and drive bearings and keep out dirt and moisture. Rubber-covered and metal-covered constructions suit different installation requirements.",
       "significance": "Clean, retained grease supports smooth bearing rotation and protects against wear, supporting dependable service for light commercial vehicles and pickups.",
       "why": "We give bearing seals careful attention to fit and lip contact, bringing a practical engineering approach to protecting bearings in everyday work.",
-      "image": "/assets/images/products/families/bearing-seals-indian.webp"
+      "image": "/assets/images/products/families/bearing-seals-indian.webp?v=2"
     },
     {
       "id": "na-radial-shaft-seals-pc",
@@ -1145,7 +1159,7 @@
       "uses": "Crankshaft seals retain engine oil where the crankshaft leaves the crankcase, at the front pulley end and the rear flywheel end. This range is intended for engines in Japanese vehicle applications, with the lip design and compound chosen to suit speed, temperature and oil type.",
       "significance": "A leaking crankshaft seal can lower the oil level, foul belts or the clutch and let dirt into the engine. Rear seals are labour-intensive to reach, so the right dimensions, direction of rotation and careful installation matter.",
       "why": "We match each seal to the engine it serves. Share the OEM number, the dimensions or an old sample, and our team will help you select the profile and material for the position.",
-      "image": "/assets/images/products/international/japan-crankshaft-seals.webp?v=2"
+      "image": "/assets/images/products/international/japan-crankshaft-seals.webp?v=3"
     },
     {
       "id": "japan-pinion-seals",
@@ -1229,7 +1243,105 @@
       "uses": "Bearing seals retain grease and exclude dirt at bearing positions across a range of vehicles, including wheel hubs, pinions and shafts. The right seal depends on the bearing and housing dimensions.",
       "significance": "A bearing protected from contamination and grease loss lasts longer and runs more smoothly, reducing repairs and downtime.",
       "why": "At Silver Seals, bearing seal selection begins with the application. We focus on housing fit, lip geometry and grease compatibility for dependable everyday performance.",
-      "image": "/assets/images/products/families/bearing-seals-indian.webp"
+      "image": "/assets/images/products/families/bearing-seals-indian.webp?v=2"
+    },
+    {
+      "id": "japan-wheel-seals-pc",
+      "market": "japanese",
+      "industry": "passenger-cars",
+      "category": "oil-seals",
+      "name": "Wheel Seals",
+      "qualifier": "Passenger cars",
+      "label": "Wheel Seals – Passenger cars",
+      "tagline": "Retaining wheel-end lubricant and keeping road water out.",
+      "uses": "Wheel seals retain lubricant and help restrict dirt and moisture at the specified wheel or hub interface of passenger cars. Different models may need inner, outer or cup-type profiles.",
+      "significance": "Effective wheel-end sealing protects the bearing from loss of lubricant and contamination. The seal must match the fitting position, even when replacement parts look similar.",
+      "why": "Share the vehicle model and wheel position, or an old seal, and our team will help you select the right profile and construction.",
+      "image": "/assets/images/products/international/latam-wheel-seals-pc-v2.webp"
+    },
+    {
+      "id": "japan-wheel-seals-hcv",
+      "market": "japanese",
+      "industry": "hcv",
+      "category": "oil-seals",
+      "name": "Wheel Seals",
+      "qualifier": "Commercial vehicles",
+      "label": "Wheel Seals – Commercial vehicles",
+      "tagline": "Sealing heavy-duty wheel ends against lubricant loss.",
+      "uses": "Wheel seals retain lubricant and help restrict dirt, water and road salt at the wheel end of commercial vehicles. Larger case sizes and lip designs are matched to the hub and axle.",
+      "significance": "A failed wheel seal can contaminate the brakes and damage the wheel bearing. The right seal on a sound running surface protects the bearing and reduces downtime.",
+      "why": "Share the vehicle model, axle position and dimensions, or an old seal, and our team will help you select the right seal.",
+      "image": "/assets/images/products/international/eu-wheel-seals-hcv.webp?v=2"
+    },
+    {
+      "id": "japan-steering-seals-pc",
+      "market": "japanese",
+      "industry": "passenger-cars",
+      "category": "oil-seals",
+      "name": "Steering Seals",
+      "qualifier": "Passenger cars",
+      "label": "Steering Seals – Passenger cars",
+      "tagline": "Sealing the steering shaft for precise, reliable control.",
+      "uses": "Steering seals keep grease inside the steering gear and dirt out where the steering shaft passes through its housing. They support smooth, consistent steering over the life of the vehicle.",
+      "significance": "A leaking steering seal can lose grease and let water and dirt into the steering mechanism, leading to wear and stiffness. The correct shaft size, lip design and fit help keep steering precise.",
+      "why": "Share the vehicle model and steering arrangement, and our team will help you select the right steering seal.",
+      "image": "/assets/images/products/families/steering-seals.webp"
+    },
+    {
+      "id": "japan-steering-seals-hcv",
+      "market": "japanese",
+      "industry": "hcv",
+      "category": "oil-seals",
+      "name": "Steering Seals",
+      "qualifier": "Commercial vehicles",
+      "label": "Steering Seals – Commercial vehicles",
+      "tagline": "Sealing heavy steering gears against grease loss.",
+      "uses": "Steering seals keep grease inside the steering gear and dirt out where the steering shaft passes through its housing on commercial vehicles. Heavier duty lip and case designs suit higher loads.",
+      "significance": "Steering gear under heavy load depends on its grease. A leaking seal lets grease escape and water and grit enter, which causes wear and stiffer steering.",
+      "why": "Share the vehicle model and steering gear details, and our team will help you select the right steering seal.",
+      "image": "/assets/images/products/families/steering-seals.webp"
+    },
+    {
+      "id": "japan-gearbox-seals-pc",
+      "market": "japanese",
+      "industry": "passenger-cars",
+      "category": "oil-seals",
+      "name": "Gearbox Seals",
+      "qualifier": "Passenger cars",
+      "label": "Gearbox Seals – Passenger cars",
+      "tagline": "Retaining transmission oil at the shaft interfaces.",
+      "uses": "Gearbox seals are used at transmission interfaces such as main shafts, output shafts and selector shafts of passenger cars. Each seal is selected for its housing and shaft arrangement.",
+      "significance": "They help retain transmission lubricant and restrict external contamination. Effective sealing supports the lubrication that gears and bearings need during operation.",
+      "why": "Share the gearbox model and seal position, or an old seal, and our team will help you select the right gearbox seal.",
+      "image": "/assets/images/products/international/latam-gearbox-seals-pc-v2.webp"
+    },
+    {
+      "id": "japan-gearbox-seals-hcv",
+      "market": "japanese",
+      "industry": "hcv",
+      "category": "oil-seals",
+      "name": "Gearbox Seals",
+      "qualifier": "Commercial vehicles",
+      "label": "Gearbox Seals – Commercial vehicles",
+      "tagline": "Holding transmission oil in heavy-duty gearboxes.",
+      "uses": "Gearbox seals are used at transmission interfaces such as main shafts, output shafts and selector shafts of commercial vehicles. Each seal is selected for its housing and shaft arrangement.",
+      "significance": "Heavy-duty gearboxes depend on their lubricant. A correct seal keeps oil in and contamination out, protecting gears and bearings over long service intervals.",
+      "why": "Share the gearbox model and seal position, or an old seal, and our team will help you select the right gearbox seal.",
+      "image": "/assets/images/products/international/latam-gearbox-seals-pc-v2.webp"
+    },
+    {
+      "id": "japan-shaft-seals-hcv",
+      "market": "japanese",
+      "industry": "hcv",
+      "category": "oil-seals",
+      "name": "Shaft Seals",
+      "qualifier": "Commercial vehicles",
+      "label": "Shaft Seals – Commercial vehicles",
+      "tagline": "Sealing the main shaft of commercial vehicle drivetrains.",
+      "uses": "Main shaft seals control lubricant leakage where the main rotating shaft passes through its housing on commercial vehicles. They form part of the sealing arrangement in the transmission or shaft assembly.",
+      "significance": "A seal must suit the shaft diameter, housing bore, installation width and sealing duty. Correct identification maintains the lubricant boundary at the main shaft.",
+      "why": "Share the vehicle model, shaft size or an old seal, and our team will help you select the right shaft seal.",
+      "image": "/assets/images/products/international/eu-shaft-seals-passenger.webp"
     }
   ]
 }

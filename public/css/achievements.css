@@ -241,3 +241,4 @@ html.js .cert.reveal.is-visible { transform: none; transition: opacity 0.8s ease
 @media (prefers-reduced-motion: reduce) { .merit-frame, .merit-frame::after { transition: none; } }
 
 .trophy { position: relative; z-index: 1; }
+.achievements-page .site-header.on-light:not(:has(.site-nav.open), .search-open) .h-search-toggle { color: var(--color-text); border-color: var(--color-text); }

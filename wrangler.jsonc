@@ -1,0 +1,31 @@
+{
+  // Cloudflare (free plan). Preview here: npm run preview. Go live: npm run deploy. See CLOUDFLARE.md
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "silver-seals",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "build": { "command": "node scripts/build-sitemap.mjs" },
+  // everything in public/ is served as plain files; the worker only runs for the addresses below
+  // and for addresses that are not a file (the OEM number pages)
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // "none", so the worker is asked about every other address; it shows 404.html itself
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*", "/seal", "/login", "/parts"]
+  },
+  // tries per minute for each visitor
+  "ratelimits": [
+    { "name": "ENQUIRY_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+    { "name": "LOGIN_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
+  ],
+  // not secret; the passwords are stored with: npx wrangler secret put NAME
+  "vars": {
+    "SMTP_HOST": "smtp.gmail.com",
+    "SMTP_PORT": "465",
+    "SMTP_USER": "enquiry@silverseals.com",
+    "ENQUIRY_TO": "sales@silverseals.com"
+  },
+  "observability": { "enabled": true }
+}

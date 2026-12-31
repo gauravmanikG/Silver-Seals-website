@@ -1,10 +1,12 @@
-// Customer login and the OEM number search page.
+// Customer login and the seal search.
 import crypto from 'node:crypto';
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rateLimit } from './rateLimit.js';
 import { findByOem } from './parts.js';
+import { search } from './seals.js';
+import { answerSearch } from '../shared/search.js';
 
 const view = path.join(path.dirname(fileURLToPath(import.meta.url)), 'views', 'parts.html');
 const COOKIE = 'ss_session';
@@ -52,18 +54,34 @@ router.post('/api/logout', noStore, (req, res) => {
   res.json({ ok: true });
 });
 
-router.get('/api/parts', noStore, async (req, res) => {
+// Seal search by OEM number, size or application, open to everyone (shared/search.js)
+router.get('/api/seals', noStore, rateLimit({
+  windowMs: 10 * 60_000,
+  max: 200,
+  message: 'You have searched many times in a short time. Please wait a few minutes and try again.',
+}), (req, res) => {
+  if (!search) return res.status(503).json({ ok: false, error: 'The seal list is not available right now. Please try again later.' });
+  const { status, body } = answerSearch(search, req.query);
+  return res.status(status).json(body);
+});
+
+// Customer portal: every column
+router.get('/api/parts', noStore, (req, res) => {
   if (!signedIn(req)) return res.status(401).json({ ok: false, error: 'Please log in again.' });
+  return answer(req, res, findByOem);
+});
+
+async function answer(req, res, find) {
   const oem = String(req.query.oem ?? '').trim();
   if (!oem || oem.length > 100) return res.status(400).json({ ok: false, error: 'Please enter an OEM number.' });
   try {
-    const results = await findByOem(oem);
+    const results = await find(oem);
     if (!results) return res.status(503).json({ ok: false, error: 'The parts list has not been added yet. Please check back soon.' });
     res.json({ ok: true, results });
   } catch (err) {
     console.error('[parts] search failed:', err.message);
     res.status(503).json({ ok: false, error: 'The parts list cannot be opened right now. Please try again later.' });
   }
-});
+}
 
 export default router;

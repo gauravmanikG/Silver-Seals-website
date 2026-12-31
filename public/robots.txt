@@ -2,3 +2,4 @@ User-agent: *
 Disallow: /api/
 
 Sitemap: https://silverseals.com/sitemap.xml
+Sitemap: https://silverseals.com/sitemap-oem.xml

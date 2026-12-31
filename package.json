@@ -8,7 +8,8 @@
     "start": "node server/supervisor.js",
     "start:direct": "node server/index.js",
     "dev": "node --watch server/index.js",
-    "db:init": "node server/migrate.js"
+    "preview": "wrangler dev --port 8787",
+    "deploy": "wrangler deploy"
   },
   "engines": {
     "node": ">=18"
@@ -16,7 +17,9 @@
   "dependencies": {
     "dotenv": "^16.4.5",
     "express": "^4.21.2",
-    "nodemailer": "^6.10.1",
-    "pg": "^8.13.1"
+    "nodemailer": "^11.4.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
   }
 }

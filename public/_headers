@@ -1,0 +1,17 @@
+# Cloudflare: headers for the static files (pages made by worker/index.js set their own)
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+/css/*
+  ! Cache-Control
+  Cache-Control: public, max-age=600
+/js/*
+  ! Cache-Control
+  Cache-Control: public, max-age=600
+/data/*
+  ! Cache-Control
+  Cache-Control: public, max-age=600

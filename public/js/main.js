@@ -1,4 +1,5 @@
 // Shared behaviour for every page
+import './header-search.js?v=7'; // the seal and product search in the header
 
 // ---------- Feature switch ----------
 // The 3D gallery is hidden from visitors for now. To show it again, set this to true
@@ -19,10 +20,6 @@ if (navToggle && siteNav) {
 document.querySelectorAll('.site-nav a').forEach((link) => {
   if (link.getAttribute('href') === location.pathname) link.classList.add('active');
 });
-
-// Footer year
-const yearEl = document.getElementById('year');
-if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 // Banner: plays video 1, then video 2, then repeats. Visitors can also swipe,
 // drag with the mouse, scroll sideways, use the arrow keys or click the bars.

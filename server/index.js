@@ -2,12 +2,12 @@ import 'dotenv/config';
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pool } from './db.js';
 import enquiryRoutes from './routes/enquiries.js';
-import { startEnquiryMailRetry } from './enquiryMail.js';
+import { mailEnabled } from './mailer.js';
 import { rateLimit } from './rateLimit.js';
 import { gzipStatic } from './compress.js';
 import portal from './portal.js';
+import oemPages from './oemPages.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(__dirname, '..', 'public');
@@ -28,7 +28,7 @@ const app = express();
 app.disable('x-powered-by');
 
 // Behind a reverse proxy (Nginx, IIS, Cloudflare, Render...) set TRUST_PROXY=1 in .env,
-// so each visitor's real IP is used for rate limiting and stored with enquiries.
+// so each visitor's real IP is used for rate limiting.
 if (process.env.TRUST_PROXY) {
   const value = process.env.TRUST_PROXY;
   app.set('trust proxy', /^\d+$/.test(value) ? Number(value) : value);
@@ -66,20 +66,10 @@ for (const [page, old] of Object.entries(OLD_ADDRESSES)) {
 app.use('/api', rateLimit({ windowMs: 60_000, max: 60, message: 'Too many requests. Please wait a minute and try again.' }));
 app.use(express.json({ limit: '100kb' }));
 
-// Health check. The database answer is reused for 10 seconds, so frequent checks
-// (uptime monitors, or someone hammering it) never tie up database connections.
-let health = { at: 0, ok: false, pending: null };
-async function databaseOk() {
-  if (Date.now() - health.at < 10_000) return health.ok;
-  health.pending ??= pool.query('SELECT 1')
-    .then(() => true, () => false)
-    .then((ok) => { health = { at: Date.now(), ok, pending: null }; return ok; });
-  return health.pending;
-}
-app.get('/api/health', async (req, res) => {
-  const ok = await databaseOk();
+// Health check: "email" says whether the enquiry mailbox settings are filled in (.env)
+app.get('/api/health', (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  res.status(ok ? 200 : 503).json({ ok, website: 'running', database: ok ? 'connected' : 'not connected' });
+  res.json({ ok: true, website: 'running', email: mailEnabled ? 'configured' : 'not configured' });
 });
 
 app.use('/api/enquiries', rateLimit({
@@ -93,6 +83,9 @@ app.use(portal);
 
 // Unknown API routes return JSON
 app.use('/api', (req, res) => res.status(404).json({ ok: false, error: 'Not found' }));
+
+// One page per OEM number: /5000685293 (server/oemPages.js)
+app.use(oemPages);
 
 // ---------- Pages and files ----------
 // Clean page addresses: /about serves about.html, and old .html links move to the clean address
@@ -136,7 +129,6 @@ const port = Number(process.env.PORT) || 3000;
 const host = process.env.HOST || undefined;
 const server = app.listen(port, host, () => {
   console.log(`Silver Seals website running at http://${host || 'localhost'}:${port}`);
-  startEnquiryMailRetry();
 });
 server.on('error', (err) => {
   console.error(`[server] could not start on port ${port}:`, err.message);
@@ -149,16 +141,14 @@ server.headersTimeout = 20_000;   // request headers within 20 s (stops "slowlor
 server.keepAliveTimeout = 65_000; // longer than common proxy timeouts, avoids random 502s behind a proxy
 
 // ---------- Clean shutdown ----------
-// On stop/restart: finish the requests in progress, close database connections, then exit.
+// On stop/restart: finish the requests in progress, then exit.
 let stopping = false;
 function shutdown(code = 0) {
   if (stopping) return;
   stopping = true;
   console.log('[server] shutting down...');
   setTimeout(() => process.exit(code), 10_000).unref(); // never hang longer than 10 s
-  server.close(() => {
-    pool.end().catch(() => {}).finally(() => process.exit(code));
-  });
+  server.close(() => process.exit(code));
   server.closeIdleConnections?.();
 }
 process.on('SIGTERM', () => shutdown(0));

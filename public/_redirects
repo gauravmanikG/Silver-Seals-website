@@ -1,0 +1,17 @@
+# Cloudflare: old addresses -> new pages (the same list is in server/index.js)
+/heritage /legacy 301
+/heritage.html /legacy 301
+# the 3D gallery is hidden for now
+/gallery /legacy 302
+/gallery.html /legacy 302
+# previous (Wix) website
+/aboutus /about 301
+/about-us /about 301
+/ceo-message /about 301
+/know-more /about 301
+/contact-us /enquiry 301
+/request-catalogue /enquiry 301
+/sealrings /products 301
+/o-rings /products 301
+/category/:name /products 301
+/product-page/:name /products 301

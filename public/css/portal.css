@@ -75,3 +75,52 @@
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 560px) { .portal-card { padding: 26px 20px; } .portal-search .btn { width: 100%; } .portal-search .portal-input { flex-basis: 100%; } }
 @media (prefers-reduced-motion: reduce) { .portal *, .portal-rings i { animation: none !important; transition: none !important; } }
+
+/* public OEM search result (/seal) */
+.seal-card { overflow: hidden; border-radius: 20px; background: #fff; box-shadow: 0 24px 60px rgba(143, 29, 36, .15); animation: portal-rise .5s both; }
+.seal-card header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 28px; color: #fff; background: linear-gradient(120deg, #24272b, #6b171c); }
+.seal-card header p { margin: 0 0 4px; font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: #e7e2d9; }
+.seal-card header h2 { margin: 0; font-size: clamp(1.4rem, 3.4vw, 2rem); overflow-wrap: anywhere; }
+.portal .seal-card .btn { color: var(--color-primary); background: #fff; }
+.seal-card .portal-part { border: 0; border-radius: 0; box-shadow: none; padding: 28px; animation: none; }
+.seal-body { display: flex; }
+.seal-pictures { flex: 0 0 230px; background: #fff; border-right: 1px solid var(--color-border); }
+.seal-pictures figure { display: grid; gap: 10px; justify-items: center; margin: 0; padding: 24px; }
+.seal-pictures figure + figure { border-top: 1px solid var(--color-border); }
+/* the picture files are small (about 100 px): scale-down shows them at their real size, never stretched and blurry */
+.seal-body img { width: 170px; height: 150px; object-fit: scale-down; }
+.seal-body .portal-part { flex: 1; min-width: 0; align-content: start; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 20px; }
+.seal-body .is-long { grid-column: 1 / -1; }
+.seal-body dd { white-space: pre-line; }
+@media (max-width: 640px) { .seal-body { flex-direction: column; } .seal-pictures { display: flex; flex: none; border-right: 0; border-bottom: 1px solid var(--color-border); } .seal-pictures figure { flex: 1; min-width: 0; padding: 20px 12px; } .seal-pictures figure + figure { border-top: 0; border-left: 1px solid var(--color-border); } .seal-body img { max-width: 100%; } }
+.seal-note { margin: 6px 0 0; font-size: .85rem; font-weight: 600; line-height: 1.6; text-align: center; color: var(--color-text-muted); }
+.seal-more { margin-top: 26px; text-align: left; }
+.seal-more h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.seal-more ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.seal-more a { display: block; padding: 10px 16px; border-radius: 12px; background: #fff; text-decoration: none; box-shadow: 0 6px 18px rgba(32, 30, 29, .08); }
+.seal-more a:hover { text-decoration: underline; }
+.seal-none { padding: 28px; border-radius: 20px; text-align: center; background: #fff; box-shadow: 0 14px 34px rgba(32, 30, 29, .1); }
+.seal-none h2 { margin: 0 0 8px; overflow-wrap: anywhere; }
+
+/* list of seals found by size, application or part of an OEM number */
+.seal-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.seal-filters button { padding: 10px 16px; border: 2px solid transparent; border-radius: 999px; background: #fff; color: var(--color-text); font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; box-shadow: 0 6px 18px rgba(32, 30, 29, .08); transition: transform .25s, border-color .25s, background .25s, color .25s; }
+.seal-filters button:hover { transform: translateY(-2px); border-color: var(--color-primary); }
+.seal-filters button:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.seal-filters button span { margin-left: 6px; padding: 2px 9px; border-radius: 999px; background: #f6e9e6; color: var(--color-primary); font-size: .8rem; }
+.seal-filters button[aria-pressed="true"] { background: var(--color-primary); color: #fff; }
+.seal-filters button[aria-pressed="true"] span { background: #fff; }
+.seal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 18px; }
+.portal .seal-item { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: #fff; color: var(--color-text); font-weight: 400; text-decoration: none; box-shadow: 0 12px 30px rgba(32, 30, 29, .09); transition: transform .25s, box-shadow .25s; animation: portal-rise .45s both; }
+.portal .seal-item:hover, .portal .seal-item:focus-visible { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(143, 29, 36, .18); }
+.seal-item-pic { display: grid; place-items: center; height: 150px; font-size: .85rem; color: var(--color-text-muted); border-bottom: 1px solid var(--color-border); }
+.seal-item-pic img { width: 150px; height: 130px; object-fit: scale-down; }
+.seal-item-text { display: flex; flex: 1; flex-direction: column; gap: 5px; padding: 18px 20px 20px; border-top: 4px solid var(--color-primary); }
+.seal-item-text small { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-muted); }
+.seal-item-text strong { font-size: 1.15rem; overflow-wrap: anywhere; }
+.seal-item-line { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: .9rem; line-height: 1.45; overflow-wrap: anywhere; }
+.seal-item-numbers { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; }
+.portal .seal-item-numbers a { font-weight: 700; overflow-wrap: anywhere; }
+.seal-item-go { margin-top: auto; padding-top: 8px; font-size: .9rem; font-weight: 700; color: var(--color-primary); }
+.seal-load { justify-self: center; margin-top: 10px; }
+.seal-load[hidden] { display: none; }

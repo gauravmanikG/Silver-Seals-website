@@ -1,5 +1,7 @@
 # Backend hardening report
 
+> **Update 2026-12-30:** the website no longer uses a database; enquiries are only emailed. The database points below are history.
+
 **Website:** Silver Seals (Node.js + Express + PostgreSQL)
 **Date:** 2 December 2026
 **Goal:** nothing should be able to stop or take down the backend.

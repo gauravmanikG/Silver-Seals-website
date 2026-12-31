@@ -9,7 +9,7 @@ Visitors ──► Cloudflare (free: CDN, DDoS protection, hides the server)
              │
            Node.js website (systemd: starts on boot, restarts in 2 s)
              │
-           PostgreSQL (local only) ── nightly backups, 14 days
+           Google Workspace email ── enquiries go to sales@silverseals.com
 ```
 
 ## Part 1: what you do (about 15 minutes; only payments, accounts and passwords)
@@ -31,9 +31,9 @@ Visitors ──► Cloudflare (free: CDN, DDoS protection, hides the server)
 
 | Step | Command / action | Result |
 |---|---|---|
-| 1 | `bash deploy/deploy.sh setup <ip> <domain>` | Updates, firewall, fail2ban, Node 22, PostgreSQL, Nginx, swap, backups, auto-start, key-only SSH |
+| 1 | `bash deploy/deploy.sh setup <ip> <domain>` | Updates, firewall, fail2ban, Node 22, Nginx, swap, auto-start, key-only SSH |
 | 2 | `bash deploy/deploy.sh release <ip>` | Website uploaded and running (checked by health test, auto-rollback if not) |
-| 3 | `bash deploy/deploy.sh copy-db <ip>` *(optional)* | Existing enquiries copied from this PC |
+| 3 | Fill in `SMTP_PASS` in `/srv/silverseals/shared/.env` on the server, then `systemctl restart silverseals` | Enquiry form can send email |
 | 4 | Cloudflare (in Chrome): add the domain, create DNS records `@` and `www` → server IP, set to **DNS only** for now | Domain points to the server |
 | 5 | Registrar (in Chrome): change nameservers to the two Cloudflare gives | Cloudflare manages the domain (can take minutes to a few hours) |
 | 6 | `bash deploy/deploy.sh https <ip> <domain>` | Free Let's Encrypt certificate, full HTTPS config, auto-renewal |
@@ -56,15 +56,15 @@ The new version goes into its own folder, is started and health-checked. If it d
 | Risk | Protection |
 |---|---|
 | App crash | systemd restarts it in 2 s, forever |
-| Server reboot / Hostinger maintenance | Website, Nginx and PostgreSQL start automatically |
-| Database restart / dropped connection | App keeps running and reconnects (see BACKEND-HARDENING-REPORT.md) |
+| Server reboot / Hostinger maintenance | Website and Nginx start automatically |
+| Email cannot be sent | The visitor is told, and asked to retry or write to sales@ (enquiries are not stored) |
 | Traffic floods / attacks | Cloudflare first, then Nginx limits (20 req/s per visitor, 30 connections), then the app's own limits |
 | Bad update | Health check + automatic rollback; last 5 releases kept |
 | Running out of memory | 2 GB swap; app capped at 1 GB |
 | Security patches | Ubuntu installs them automatically |
 | Password guessing on SSH | Password login off (key only), fail2ban |
 | Certificate expiry | Renews automatically |
-| Data loss | Nightly database backup at 03:30, kept 14 days in `/var/backups/silverseals`. Also turn on Hostinger's weekly VPS snapshots/backups in hPanel. |
+| Data loss | Enquiries live only in the sales@ mailbox. Turn on Hostinger's weekly VPS snapshots/backups in hPanel for the server itself. |
 
 ## Files in this folder
 
@@ -75,6 +75,5 @@ The new version goes into its own folder, is started and health-checked. If it d
 - `server/enable-https.sh`: certificate + HTTPS switch (restores the old config if the check fails)
 - `server/update-cloudflare-ips.sh`: keeps visitors' real IPs correct (weekly)
 - `server/lock-to-cloudflare.sh`: web traffic only via Cloudflare (`unlock` to undo)
-- `server/backup.sh`: nightly database backup
 
 The SSH key used for login is on this PC at `C:\Users\gaura\.ssh\silverseals_vps`. Keep it private: whoever has it can log in to the server. To revoke it, remove the key in hPanel.

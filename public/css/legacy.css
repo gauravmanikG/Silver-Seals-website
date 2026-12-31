@@ -149,8 +149,6 @@ html.js .step:nth-child(even) .shot, html.js .step:nth-child(odd) .story { trans
 html.js .step.is-visible .shot, html.js .step.is-visible .story { opacity: 1; transform: none; }
 
 /* ---------- Today ---------- */
-.today-photo { background: var(--color-surface); padding: 10px; }
-.legacy-page main .today-photo img { display: block; }
 .today-lede { margin: 18px 0 14px; color: var(--color-text-on-dark); }
 .today-sell, .today-stats, .today-points { display: flex; flex-wrap: wrap; list-style: none; padding: 0; }
 .today-sell { gap: 8px; margin: 0; }
